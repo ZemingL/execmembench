@@ -1,0 +1,96 @@
+{
+  "none": [],
+  "all_indexes": [
+    {
+      "round": 1,
+      "event": "apply_all_candidate",
+      "template": "orders_by_user_recent",
+      "index": "idx_orders_user_created"
+    },
+    {
+      "round": 1,
+      "event": "apply_all_candidate",
+      "template": "orders_by_user_recent",
+      "index": "idx_orders_created"
+    },
+    {
+      "round": 3,
+      "event": "apply_all_candidate",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_status_category_created"
+    },
+    {
+      "round": 3,
+      "event": "apply_all_candidate",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_category_created"
+    },
+    {
+      "round": 3,
+      "event": "apply_all_candidate",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_status_created"
+    }
+  ],
+  "reactive_no_regression": [
+    {
+      "round": 1,
+      "event": "reactive_patch",
+      "template": "orders_by_user_recent",
+      "index": "idx_orders_user_created",
+      "before_ms": 3.927849931642413,
+      "after_ms": 0.03191991709172726
+    },
+    {
+      "round": 3,
+      "event": "reactive_patch",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_status_category_created",
+      "before_ms": 6.093970034271479,
+      "after_ms": 0.48700999468564987
+    },
+    {
+      "round": 4,
+      "event": "reactive_patch",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_status_category_created",
+      "before_ms": 1.9491489510983229,
+      "after_ms": 1.2903499882668257
+    }
+  ],
+  "exec_memory": [
+    {
+      "round": 1,
+      "event": "validated_patch",
+      "template": "orders_by_user_recent",
+      "index": "idx_orders_user_created",
+      "before_ms": 4.232689971104264,
+      "after_ms": 0.05051004700362682,
+      "replay_tests": 1
+    },
+    {
+      "round": 3,
+      "event": "validated_patch",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_status_category_created",
+      "before_ms": 6.140658864751458,
+      "after_ms": 1.1718501336872578,
+      "replay_tests": 4
+    },
+    {
+      "round": 4,
+      "event": "validated_patch",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_category_created",
+      "before_ms": 1.4325501397252083,
+      "after_ms": 0.9592690039426088,
+      "replay_tests": 6
+    },
+    {
+      "round": 4,
+      "event": "compression_drop",
+      "index": "idx_orders_category_created",
+      "replay_tests": 6
+    }
+  ]
+}

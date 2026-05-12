@@ -1,0 +1,66 @@
+{
+  "rules": [
+    {
+      "table": "fact",
+      "shape": "single_table_eq_range_aggregate",
+      "range_col": "event_day",
+      "index_order": "eq_range",
+      "min_support": 3,
+      "observed_support": 4
+    }
+  ],
+  "observations": [
+    {
+      "signature": {
+        "table": "fact",
+        "shape": "single_table_eq_range_aggregate",
+        "eq_col": "tenant_id",
+        "range_col": "event_day",
+        "estimated_cardinality": 1200
+      },
+      "winner": "eq_range",
+      "baseline_ms": 58.125325944274664,
+      "winner_ms": 0.09158998727798462,
+      "speedup_ms": 58.03373595699668
+    },
+    {
+      "signature": {
+        "table": "fact",
+        "shape": "single_table_eq_range_aggregate",
+        "eq_col": "campaign_id",
+        "range_col": "event_day",
+        "estimated_cardinality": 2200
+      },
+      "winner": "eq_range",
+      "baseline_ms": 63.90435714274645,
+      "winner_ms": 0.07523992098867893,
+      "speedup_ms": 63.82911722175777
+    },
+    {
+      "signature": {
+        "table": "fact",
+        "shape": "single_table_eq_range_aggregate",
+        "eq_col": "product_id",
+        "range_col": "event_day",
+        "estimated_cardinality": 5000
+      },
+      "winner": "eq_range",
+      "baseline_ms": 63.178555807098746,
+      "winner_ms": 0.07566972635686398,
+      "speedup_ms": 63.10288608074188
+    },
+    {
+      "signature": {
+        "table": "fact",
+        "shape": "single_table_eq_range_aggregate",
+        "eq_col": "category_id",
+        "range_col": "event_day",
+        "estimated_cardinality": 600
+      },
+      "winner": "eq_range",
+      "baseline_ms": 64.76064585149288,
+      "winner_ms": 0.11705025099217892,
+      "speedup_ms": 64.6435956005007
+    }
+  ]
+}

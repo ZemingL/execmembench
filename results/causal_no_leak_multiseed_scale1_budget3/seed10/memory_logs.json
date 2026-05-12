@@ -1,0 +1,4202 @@
+{
+  "none": [],
+  "all_indexes": [
+    {
+      "round": 1,
+      "event": "apply_all",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue"
+    },
+    {
+      "round": 1,
+      "event": "apply_all",
+      "index": "idx_l_discount_shipdate_quantity",
+      "template": "q6_discount_revenue"
+    },
+    {
+      "round": 3,
+      "event": "apply_all",
+      "index": "idx_c_mktsegment_custkey",
+      "template": "q3_shipping_priority"
+    },
+    {
+      "round": 3,
+      "event": "apply_all",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority"
+    },
+    {
+      "round": 3,
+      "event": "apply_all",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q3_shipping_priority"
+    },
+    {
+      "round": 3,
+      "event": "apply_all",
+      "index": "idx_l_orderkey_shipdate",
+      "template": "q3_shipping_priority"
+    },
+    {
+      "round": 5,
+      "event": "apply_all",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue"
+    },
+    {
+      "round": 5,
+      "event": "apply_all",
+      "index": "idx_c_nationkey_custkey",
+      "template": "q5_regional_revenue"
+    },
+    {
+      "round": 5,
+      "event": "apply_all",
+      "index": "idx_s_nationkey_suppkey",
+      "template": "q5_regional_revenue"
+    },
+    {
+      "round": 5,
+      "event": "apply_all",
+      "index": "idx_l_suppkey_orderkey",
+      "template": "q5_regional_revenue"
+    },
+    {
+      "round": 7,
+      "event": "apply_all",
+      "index": "idx_l_returnflag_orderkey",
+      "template": "q10_returned_customers"
+    },
+    {
+      "round": 9,
+      "event": "apply_all",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority"
+    },
+    {
+      "round": 11,
+      "event": "apply_all",
+      "index": "idx_l_partkey_shipdate",
+      "template": "q14_promo_revenue"
+    },
+    {
+      "round": 11,
+      "event": "apply_all",
+      "index": "idx_p_type_partkey",
+      "template": "q14_promo_revenue"
+    }
+  ],
+  "reactive_recent_budget": [
+    {
+      "round": 3,
+      "event": "reactive_apply",
+      "index": "idx_l_orderkey_shipdate",
+      "template": "q3_shipping_priority",
+      "before_ms": 12.575168861076236,
+      "after_ms": 5.842589773237705
+    },
+    {
+      "round": 4,
+      "event": "reactive_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "before_ms": 9.32695996016264,
+      "after_ms": 6.940480088815093
+    },
+    {
+      "round": 5,
+      "event": "reactive_apply",
+      "index": "idx_c_mktsegment_custkey",
+      "template": "q3_shipping_priority",
+      "before_ms": 6.18120888248086,
+      "after_ms": 1.176190096884966
+    },
+    {
+      "round": 5,
+      "event": "reactive_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "before_ms": 17.58592901751399,
+      "after_ms": 15.353608876466751
+    },
+    {
+      "round": 5,
+      "event": "fifo_drop",
+      "index": "idx_l_orderkey_shipdate"
+    },
+    {
+      "round": 6,
+      "event": "reactive_apply",
+      "index": "idx_l_orderkey_shipdate",
+      "template": "q3_shipping_priority",
+      "before_ms": 12.380009982734919,
+      "after_ms": 2.164210192859173
+    },
+    {
+      "round": 6,
+      "event": "fifo_drop",
+      "index": "idx_o_custkey_orderdate"
+    },
+    {
+      "round": 6,
+      "event": "reactive_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q5_regional_revenue",
+      "before_ms": 17.594487871974707,
+      "after_ms": 15.244588954374194
+    },
+    {
+      "round": 6,
+      "event": "fifo_drop",
+      "index": "idx_c_mktsegment_custkey"
+    },
+    {
+      "round": 7,
+      "event": "reactive_apply",
+      "index": "idx_c_mktsegment_custkey",
+      "template": "q3_shipping_priority",
+      "before_ms": 11.487800162285566,
+      "after_ms": 4.013928817585111
+    },
+    {
+      "round": 7,
+      "event": "fifo_drop",
+      "index": "idx_n_regionkey_nationkey"
+    },
+    {
+      "round": 7,
+      "event": "reactive_apply",
+      "index": "idx_c_nationkey_custkey",
+      "template": "q5_regional_revenue",
+      "before_ms": 17.379689030349255,
+      "after_ms": 15.255598817020655
+    },
+    {
+      "round": 7,
+      "event": "fifo_drop",
+      "index": "idx_l_orderkey_shipdate"
+    },
+    {
+      "round": 7,
+      "event": "reactive_apply",
+      "index": "idx_l_returnflag_orderkey",
+      "template": "q10_returned_customers",
+      "before_ms": 9.090150007978082,
+      "after_ms": 3.257378935813904
+    },
+    {
+      "round": 7,
+      "event": "fifo_drop",
+      "index": "idx_o_custkey_orderdate"
+    },
+    {
+      "round": 8,
+      "event": "reactive_apply",
+      "index": "idx_l_orderkey_shipdate",
+      "template": "q3_shipping_priority",
+      "before_ms": 48.43171709217131,
+      "after_ms": 5.170379066839814
+    },
+    {
+      "round": 8,
+      "event": "fifo_drop",
+      "index": "idx_c_mktsegment_custkey"
+    },
+    {
+      "round": 8,
+      "event": "reactive_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q5_regional_revenue",
+      "before_ms": 17.337788827717304,
+      "after_ms": 15.1647690217942
+    },
+    {
+      "round": 8,
+      "event": "fifo_drop",
+      "index": "idx_c_nationkey_custkey"
+    },
+    {
+      "round": 9,
+      "event": "reactive_apply",
+      "index": "idx_c_mktsegment_custkey",
+      "template": "q3_shipping_priority",
+      "before_ms": 7.499009137973189,
+      "after_ms": 2.3547899909317493
+    },
+    {
+      "round": 9,
+      "event": "fifo_drop",
+      "index": "idx_l_returnflag_orderkey"
+    },
+    {
+      "round": 9,
+      "event": "reactive_apply",
+      "index": "idx_c_nationkey_custkey",
+      "template": "q5_regional_revenue",
+      "before_ms": 18.338338937610388,
+      "after_ms": 16.26416901126504
+    },
+    {
+      "round": 9,
+      "event": "fifo_drop",
+      "index": "idx_l_orderkey_shipdate"
+    },
+    {
+      "round": 9,
+      "event": "reactive_apply",
+      "index": "idx_l_returnflag_orderkey",
+      "template": "q10_returned_customers",
+      "before_ms": 9.250239003449678,
+      "after_ms": 3.839789889752865
+    },
+    {
+      "round": 9,
+      "event": "fifo_drop",
+      "index": "idx_o_custkey_orderdate"
+    },
+    {
+      "round": 9,
+      "event": "reactive_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "before_ms": 9.380098897963762,
+      "after_ms": 4.101349972188473
+    },
+    {
+      "round": 9,
+      "event": "fifo_drop",
+      "index": "idx_c_mktsegment_custkey"
+    },
+    {
+      "round": 10,
+      "event": "reactive_apply",
+      "index": "idx_l_orderkey_shipdate",
+      "template": "q3_shipping_priority",
+      "before_ms": 50.073356833308935,
+      "after_ms": 6.646368885412812
+    },
+    {
+      "round": 10,
+      "event": "fifo_drop",
+      "index": "idx_c_nationkey_custkey"
+    },
+    {
+      "round": 10,
+      "event": "reactive_apply",
+      "index": "idx_l_suppkey_orderkey",
+      "template": "q5_regional_revenue",
+      "before_ms": 17.640118952840567,
+      "after_ms": 15.451549086719751
+    },
+    {
+      "round": 10,
+      "event": "fifo_drop",
+      "index": "idx_l_returnflag_orderkey"
+    },
+    {
+      "round": 10,
+      "event": "reactive_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "before_ms": 9.009240195155144,
+      "after_ms": 2.1383799612522125
+    },
+    {
+      "round": 10,
+      "event": "fifo_drop",
+      "index": "idx_l_shipmode_receipt_commit"
+    },
+    {
+      "round": 10,
+      "event": "reactive_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "before_ms": 8.815450128167868,
+      "after_ms": 2.56475992500782
+    },
+    {
+      "round": 10,
+      "event": "fifo_drop",
+      "index": "idx_l_orderkey_shipdate"
+    },
+    {
+      "round": 11,
+      "event": "reactive_apply",
+      "index": "idx_l_orderkey_shipdate",
+      "template": "q3_shipping_priority",
+      "before_ms": 55.14192604459822,
+      "after_ms": 5.038189934566617
+    },
+    {
+      "round": 11,
+      "event": "fifo_drop",
+      "index": "idx_l_suppkey_orderkey"
+    },
+    {
+      "round": 12,
+      "event": "reactive_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "before_ms": 8.067830000072718,
+      "after_ms": 5.7913989294320345
+    },
+    {
+      "round": 12,
+      "event": "fifo_drop",
+      "index": "idx_o_orderdate_custkey"
+    },
+    {
+      "round": 12,
+      "event": "reactive_apply",
+      "index": "idx_s_nationkey_suppkey",
+      "template": "q5_regional_revenue",
+      "before_ms": 18.082238966599107,
+      "after_ms": 15.80815901979804
+    },
+    {
+      "round": 12,
+      "event": "fifo_drop",
+      "index": "idx_l_shipmode_receipt_commit"
+    },
+    {
+      "round": 12,
+      "event": "reactive_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "before_ms": 9.10372007638216,
+      "after_ms": 2.4131799582391977
+    },
+    {
+      "round": 12,
+      "event": "fifo_drop",
+      "index": "idx_l_orderkey_shipdate"
+    },
+    {
+      "round": 12,
+      "event": "reactive_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "before_ms": 8.905280148610473,
+      "after_ms": 2.710179891437292
+    },
+    {
+      "round": 12,
+      "event": "fifo_drop",
+      "index": "idx_o_custkey_orderdate"
+    }
+  ],
+  "cost_aware_recent_budget": [
+    {
+      "round": 3,
+      "event": "cost_apply",
+      "index": "idx_l_orderkey_shipdate",
+      "template": "q3_shipping_priority",
+      "before_ms": 15.745668904855847,
+      "after_ms": 7.4734201189130545
+    },
+    {
+      "round": 4,
+      "event": "cost_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q3_shipping_priority",
+      "before_ms": 9.741540066897869,
+      "after_ms": 7.33035895973444
+    },
+    {
+      "round": 5,
+      "event": "cost_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "before_ms": 9.277810109779239,
+      "after_ms": 6.183519959449768
+    },
+    {
+      "round": 6,
+      "event": "cost_apply",
+      "index": "idx_c_mktsegment_custkey",
+      "template": "q3_shipping_priority",
+      "before_ms": 13.396039139479399,
+      "after_ms": 4.765730118378997
+    },
+    {
+      "round": 6,
+      "event": "recent_min_harm_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_harm": -6.251228740438819
+    },
+    {
+      "round": 6,
+      "event": "cost_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "before_ms": 17.09248893894255,
+      "after_ms": 14.798979042097926
+    },
+    {
+      "round": 6,
+      "event": "recent_min_harm_drop",
+      "index": "idx_c_mktsegment_custkey",
+      "estimated_harm": -3.2298394944518805
+    },
+    {
+      "round": 7,
+      "event": "cost_apply",
+      "index": "idx_c_mktsegment_custkey",
+      "template": "q3_shipping_priority",
+      "before_ms": 8.407898945733905,
+      "after_ms": 2.2687800228595734
+    },
+    {
+      "round": 7,
+      "event": "recent_min_harm_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_harm": -3.357058623805642
+    },
+    {
+      "round": 7,
+      "event": "cost_apply",
+      "index": "idx_l_suppkey_orderkey",
+      "template": "q5_regional_revenue",
+      "before_ms": 17.306308960542083,
+      "after_ms": 15.340149169787765
+    },
+    {
+      "round": 7,
+      "event": "recent_min_harm_drop",
+      "index": "idx_c_mktsegment_custkey",
+      "estimated_harm": -1.630159793421626
+    },
+    {
+      "round": 7,
+      "event": "cost_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "before_ms": 8.855888852849603,
+      "after_ms": 2.1824201103299856
+    },
+    {
+      "round": 7,
+      "event": "recent_min_harm_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_harm": -8.202581899240613
+    },
+    {
+      "round": 9,
+      "event": "cost_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "before_ms": 10.968080023303628,
+      "after_ms": 8.52869008667767
+    },
+    {
+      "round": 9,
+      "event": "recent_min_harm_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_harm": -4.594548139721155
+    },
+    {
+      "round": 9,
+      "event": "cost_apply",
+      "index": "idx_c_nationkey_custkey",
+      "template": "q5_regional_revenue",
+      "before_ms": 17.288449918851256,
+      "after_ms": 15.077798860147595
+    },
+    {
+      "round": 9,
+      "event": "recent_min_harm_drop",
+      "index": "idx_l_suppkey_orderkey",
+      "estimated_harm": -6.453418638557196
+    },
+    {
+      "round": 9,
+      "event": "cost_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "before_ms": 9.029898792505264,
+      "after_ms": 2.1938499994575977
+    },
+    {
+      "round": 9,
+      "event": "recent_min_harm_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_harm": -9.405859047546983
+    },
+    {
+      "round": 9,
+      "event": "cost_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "before_ms": 8.810519007965922,
+      "after_ms": 2.6802700012922287
+    },
+    {
+      "round": 9,
+      "event": "recent_min_harm_drop",
+      "index": "idx_c_nationkey_custkey",
+      "estimated_harm": -12.074819300323725
+    },
+    {
+      "round": 10,
+      "event": "cost_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "before_ms": 7.413289975374937,
+      "after_ms": 5.819788901135325
+    },
+    {
+      "round": 10,
+      "event": "recent_min_harm_drop",
+      "index": "idx_l_shipmode_receipt_commit",
+      "estimated_harm": -3.3671993296593428
+    },
+    {
+      "round": 10,
+      "event": "cost_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "before_ms": 6.827639881521463,
+      "after_ms": 1.5550400130450726
+    },
+    {
+      "round": 10,
+      "event": "recent_min_harm_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_harm": -9.86042944714427
+    },
+    {
+      "round": 11,
+      "event": "cost_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "before_ms": 13.173029059544206,
+      "after_ms": 9.48358979076147
+    },
+    {
+      "round": 11,
+      "event": "recent_min_harm_drop",
+      "index": "idx_l_shipmode_receipt_commit",
+      "estimated_harm": -5.556548945605755
+    },
+    {
+      "round": 11,
+      "event": "cost_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "before_ms": 10.189678985625505,
+      "after_ms": 2.596729900687933
+    },
+    {
+      "round": 11,
+      "event": "recent_min_harm_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_harm": -13.026058906689286
+    },
+    {
+      "round": 12,
+      "event": "cost_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "before_ms": 6.43020891584456,
+      "after_ms": 5.32293994911015
+    },
+    {
+      "round": 12,
+      "event": "recent_min_harm_drop",
+      "index": "idx_l_shipmode_receipt_commit",
+      "estimated_harm": -2.6084112469106913
+    },
+    {
+      "round": 12,
+      "event": "cost_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "before_ms": 8.243268821388483,
+      "after_ms": 2.7896601241081953
+    },
+    {
+      "round": 12,
+      "event": "recent_min_harm_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_harm": -9.205699432641268
+    }
+  ],
+  "q_learning_optimizer": [
+    {
+      "round": 1,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 3.2929799053817987
+    },
+    {
+      "round": 2,
+      "event": "q_apply",
+      "index": "idx_l_discount_shipdate_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 0.2341188956052065
+    },
+    {
+      "round": 3,
+      "event": "q_apply",
+      "index": "idx_c_mktsegment_custkey",
+      "template": "q3_shipping_priority",
+      "reward": 24.188729003071785
+    },
+    {
+      "round": 3,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q3_shipping_priority",
+      "reward": 13.044748920947313
+    },
+    {
+      "round": 3,
+      "event": "q_drop",
+      "index": "idx_l_discount_shipdate_quantity",
+      "estimated_value": -0.21381416853655538
+    },
+    {
+      "round": 3,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 16.129299299791455
+    },
+    {
+      "round": 3,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 1.4818409574218094
+    },
+    {
+      "round": 3,
+      "event": "q_apply",
+      "index": "idx_l_orderkey_shipdate",
+      "template": "q3_shipping_priority",
+      "reward": 11.946078855544329
+    },
+    {
+      "round": 3,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 5.870137014426291
+    },
+    {
+      "round": 4,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 2.6066501159220934
+    },
+    {
+      "round": 4,
+      "event": "q_drop",
+      "index": "idx_l_orderkey_shipdate",
+      "estimated_value": 5.375735484994948
+    },
+    {
+      "round": 4,
+      "event": "q_apply",
+      "index": "idx_l_orderkey_shipdate",
+      "template": "q3_shipping_priority",
+      "reward": 30.232446966692805
+    },
+    {
+      "round": 4,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 1.9880050787469372
+    },
+    {
+      "round": 4,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 2.364379120990634
+    },
+    {
+      "round": 4,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 7.258184684906155
+    },
+    {
+      "round": 4,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 5.824838997796178
+    },
+    {
+      "round": 4,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 2.1573733977566008
+    },
+    {
+      "round": 5,
+      "event": "q_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.473680069670081
+    },
+    {
+      "round": 5,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 6.613179125706665
+    },
+    {
+      "round": 5,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 5.57116768322885
+    },
+    {
+      "round": 5,
+      "event": "q_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_value": 1.1131560313515365
+    },
+    {
+      "round": 5,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 2.718640025705099
+    },
+    {
+      "round": 5,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 6.1442739765916485
+    },
+    {
+      "round": 5,
+      "event": "q_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.020329935476184
+    },
+    {
+      "round": 5,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 2.409943380333425
+    },
+    {
+      "round": 5,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 6.142579950392246
+    },
+    {
+      "round": 5,
+      "event": "q_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_value": 1.5213842882076278
+    },
+    {
+      "round": 6,
+      "event": "q_apply",
+      "index": "idx_c_nationkey_custkey",
+      "template": "q5_regional_revenue",
+      "reward": 1.447840128093958
+    },
+    {
+      "round": 6,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 6.143511664801918
+    },
+    {
+      "round": 6,
+      "event": "q_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.4804200511425734
+    },
+    {
+      "round": 6,
+      "event": "q_drop",
+      "index": "idx_c_nationkey_custkey",
+      "estimated_value": 0.651528057642281
+    },
+    {
+      "round": 6,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 6.132410140708089
+    },
+    {
+      "round": 6,
+      "event": "q_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_value": 1.9529503815283533
+    },
+    {
+      "round": 6,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 2.857930026948452
+    },
+    {
+      "round": 6,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 6.138515978959695
+    },
+    {
+      "round": 6,
+      "event": "q_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "reward": 1.5707197599112988
+    },
+    {
+      "round": 6,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 2.6115373713101873
+    },
+    {
+      "round": 6,
+      "event": "q_apply",
+      "index": "idx_c_nationkey_custkey",
+      "template": "q5_regional_revenue",
+      "reward": 1.5575799625366926
+    },
+    {
+      "round": 6,
+      "event": "q_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_value": 1.7809466018006788
+    },
+    {
+      "round": 6,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 3.02372919395566
+    },
+    {
+      "round": 6,
+      "event": "q_drop",
+      "index": "idx_c_nationkey_custkey",
+      "estimated_value": 1.0592514148447663
+    },
+    {
+      "round": 6,
+      "event": "q_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.274429192766547
+    },
+    {
+      "round": 6,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 2.79702369150065
+    },
+    {
+      "round": 6,
+      "event": "q_apply",
+      "index": "idx_s_nationkey_suppkey",
+      "template": "q5_regional_revenue",
+      "reward": 1.9864591304212809
+    },
+    {
+      "round": 6,
+      "event": "q_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_value": 2.0030137677353195
+    },
+    {
+      "round": 7,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "reward": 6.417599972337484
+    },
+    {
+      "round": 7,
+      "event": "q_drop",
+      "index": "idx_s_nationkey_suppkey",
+      "estimated_value": 0.8939066086895764
+    },
+    {
+      "round": 7,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 7.404549978673458
+    },
+    {
+      "round": 7,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 0.5898162932589003
+    },
+    {
+      "round": 7,
+      "event": "q_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.0318778697401285
+    },
+    {
+      "round": 7,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 6.708231278830889
+    },
+    {
+      "round": 7,
+      "event": "q_apply",
+      "index": "idx_c_nationkey_custkey",
+      "template": "q5_regional_revenue",
+      "reward": 1.6087498515844345
+    },
+    {
+      "round": 7,
+      "event": "q_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_value": 2.0160026136374833
+    },
+    {
+      "round": 7,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 2.8318187687546015
+    },
+    {
+      "round": 7,
+      "event": "q_drop",
+      "index": "idx_c_nationkey_custkey",
+      "estimated_value": 1.306525711377617
+    },
+    {
+      "round": 7,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 8.690079906955361
+    },
+    {
+      "round": 7,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 2.812681476264928
+    },
+    {
+      "round": 7,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "reward": 6.6512401681393385
+    },
+    {
+      "round": 7,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 7.600063161486902
+    },
+    {
+      "round": 7,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 3.9497201796621084
+    },
+    {
+      "round": 7,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 1.436563333891081
+    },
+    {
+      "round": 7,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 3.280780278146267
+    },
+    {
+      "round": 7,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 5.957408819665744
+    },
+    {
+      "round": 8,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 7.237819954752922
+    },
+    {
+      "round": 8,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 3.0233259371115304
+    },
+    {
+      "round": 8,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "reward": 6.375290220603347
+    },
+    {
+      "round": 8,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 6.533593830454974
+    },
+    {
+      "round": 8,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 7.098209811374545
+    },
+    {
+      "round": 8,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 1.8401854680431824
+    },
+    {
+      "round": 8,
+      "event": "q_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "reward": 1.986000221222639
+    },
+    {
+      "round": 8,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 6.787671021868781
+    },
+    {
+      "round": 8,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 3.093370236456394
+    },
+    {
+      "round": 8,
+      "event": "q_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_value": 2.0025015370508035
+    },
+    {
+      "round": 8,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 6.091848248615861
+    },
+    {
+      "round": 8,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 3.054845871816719
+    },
+    {
+      "round": 8,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 3.040279960259795
+    },
+    {
+      "round": 8,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 6.474550773904967
+    },
+    {
+      "round": 8,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "reward": 6.684610154479742
+    },
+    {
+      "round": 8,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 3.048291211616103
+    },
+    {
+      "round": 8,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 2.9321801848709583
+    },
+    {
+      "round": 8,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 2.131774626949027
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q3_shipping_priority",
+      "reward": 1.087190117686987
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 2.996041249580788
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "reward": 6.385439075529575
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 2.760757068661264
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 3.2395401503890753
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_l_shipmode_receipt_commit",
+      "estimated_value": 2.873447583988309
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 7.072940934449434
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 3.1056157549445174
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 2.95197032392025
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 3.03353338462968
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 6.910579977557063
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 3.036475310983597
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_s_nationkey_suppkey",
+      "template": "q5_regional_revenue",
+      "reward": 1.4805311802774668
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 3.071052951696274
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.498219022527337
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_s_nationkey_suppkey",
+      "estimated_value": 1.157887665904127
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "reward": 5.836729891598225
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_value": 2.2255744055152435
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "reward": 6.540928967297077
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_l_shipmode_receipt_commit",
+      "estimated_value": 4.206924622412771
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_l_returnflag_orderkey",
+      "template": "q10_returned_customers",
+      "reward": 2.1913812961429358
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 2.821861423355417
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.416290109977126
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_l_returnflag_orderkey",
+      "estimated_value": 0.9861215832643211
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_c_nationkey_custkey",
+      "template": "q5_regional_revenue",
+      "reward": 1.916389912366867
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_value": 2.3113964725230907
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_s_nationkey_suppkey",
+      "template": "q5_regional_revenue",
+      "reward": 1.8923801835626364
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_c_nationkey_custkey",
+      "estimated_value": 1.5809646018227794
+    },
+    {
+      "round": 10,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 6.870441138744354
+    },
+    {
+      "round": 10,
+      "event": "q_drop",
+      "index": "idx_s_nationkey_suppkey",
+      "estimated_value": 1.4884092988504563
+    },
+    {
+      "round": 10,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "reward": 6.223679985851049
+    },
+    {
+      "round": 10,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 3.0826574748500417
+    },
+    {
+      "round": 10,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 8.757459232583642
+    },
+    {
+      "round": 10,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 2.820905576185224
+    },
+    {
+      "round": 10,
+      "event": "q_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.096360083669424
+    },
+    {
+      "round": 10,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 3.5136190336984536
+    },
+    {
+      "round": 10,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 8.936760015785694
+    },
+    {
+      "round": 10,
+      "event": "q_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_value": 2.2146300975389406
+    },
+    {
+      "round": 10,
+      "event": "q_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "reward": 5.765199661254883
+    },
+    {
+      "round": 10,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 3.790990567285542
+    },
+    {
+      "round": 10,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "reward": 6.431360030546784
+    },
+    {
+      "round": 10,
+      "event": "q_drop",
+      "index": "idx_l_shipmode_receipt_commit",
+      "estimated_value": 4.908148389891721
+    },
+    {
+      "round": 10,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 7.68758007325232
+    },
+    {
+      "round": 10,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 2.8671078702981583
+    },
+    {
+      "round": 10,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 3.37641010992229
+    },
+    {
+      "round": 10,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 3.6624794236884313
+    },
+    {
+      "round": 10,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "reward": 7.030690088868141
+    },
+    {
+      "round": 10,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 3.1894459705060085
+    },
+    {
+      "round": 10,
+      "event": "q_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "reward": 6.051418604329228
+    },
+    {
+      "round": 10,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 3.0273683951825774
+    },
+    {
+      "round": 10,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 8.024899056181312
+    },
+    {
+      "round": 10,
+      "event": "q_drop",
+      "index": "idx_l_shipmode_receipt_commit",
+      "estimated_value": 5.422619986388599
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "reward": 6.410089088603854
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 3.6676950658690437
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 3.218570025637746
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 2.975876458809543
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "reward": 1.4522301498800516
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 3.20255179531529
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "reward": 6.7303599789738655
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_value": 1.8715501210924406
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "reward": 6.073059048503637
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 3.019616844137627
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.009729854762554
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_l_shipmode_receipt_commit",
+      "estimated_value": 5.715317564340366
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_c_nationkey_custkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.196989022195339
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_value": 1.9337310012439917
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "reward": 5.597370211035013
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_c_nationkey_custkey",
+      "estimated_value": 1.8581755909904314
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.3246598429977894
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_l_shipmode_receipt_commit",
+      "estimated_value": 5.662241255352957
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 6.2620691023766994
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_value": 2.109648980033201
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "reward": 1.7279498279094696
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 3.2739269294623425
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 3.0447591561824083
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_value": 1.9378843615775216
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q5_regional_revenue",
+      "reward": 2.218920039013028
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 3.1315451077054934
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.177800051867962
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 2.5154559588268492
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "reward": 6.247328827157617
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_value": 2.0458464222082196
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 2.938400022685528
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 2.934992046909417
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.130859298631549
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 3.044629819446509
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_c_nationkey_custkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.024770015850663
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_value": 2.0841022165987177
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "reward": 6.5284790471196175
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_c_nationkey_custkey",
+      "estimated_value": 1.9331430821775357
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.1091599483042955
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_l_shipmode_receipt_commit",
+      "estimated_value": 6.052048261647954
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "reward": 6.807378958910704
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_value": 2.095378195866228
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 6.751200184226036
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 3.0144596880783463
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "reward": 6.873989012092352
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 2.444443971088459
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_l_partkey_shipdate",
+      "template": "q14_promo_revenue",
+      "reward": 1.5444511082023382
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 3.073154152687128
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.1887090988457203
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_l_partkey_shipdate",
+      "estimated_value": 0.4282598738791421
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 7.846939144656062
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_value": 2.1373771022069996
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "reward": 6.473809015005827
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 2.5697482218968486
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 6.21362985111773
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 3.01539560887749
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "reward": 5.937900859862566
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 2.393669165810713
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_c_nationkey_custkey",
+      "template": "q5_regional_revenue",
+      "reward": 1.8353110644966364
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_l_shipmode_receipt_commit",
+      "estimated_value": 6.00068193084453
+    }
+  ],
+  "ucb_bandit_optimizer": [
+    {
+      "round": 1,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 3.3366899006068707
+    },
+    {
+      "round": 1,
+      "event": "q_apply",
+      "index": "idx_l_discount_shipdate_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 0.005990033969283104
+    },
+    {
+      "round": 3,
+      "event": "q_apply",
+      "index": "idx_c_mktsegment_custkey",
+      "template": "q3_shipping_priority",
+      "reward": 24.676669156178832
+    },
+    {
+      "round": 3,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 13.572219060733914
+    },
+    {
+      "round": 3,
+      "event": "q_drop",
+      "index": "idx_l_discount_shipdate_quantity",
+      "estimated_value": 0.005990033969283104
+    },
+    {
+      "round": 3,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q3_shipping_priority",
+      "reward": 16.335699008777738
+    },
+    {
+      "round": 3,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 3.3366899006068707
+    },
+    {
+      "round": 3,
+      "event": "q_apply",
+      "index": "idx_l_orderkey_shipdate",
+      "template": "q3_shipping_priority",
+      "reward": 8.187799248844385
+    },
+    {
+      "round": 3,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 13.572219060733914
+    },
+    {
+      "round": 3,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 0.34009991213679314
+    },
+    {
+      "round": 3,
+      "event": "q_drop",
+      "index": "idx_l_orderkey_shipdate",
+      "estimated_value": 8.187799248844385
+    },
+    {
+      "round": 4,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 2.9619000852108
+    },
+    {
+      "round": 4,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 3.845583259438475
+    },
+    {
+      "round": 4,
+      "event": "q_apply",
+      "index": "idx_l_orderkey_shipdate",
+      "template": "q3_shipping_priority",
+      "reward": 38.75472815707326
+    },
+    {
+      "round": 4,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 3.1492949929088354
+    },
+    {
+      "round": 4,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 5.210778908804059
+    },
+    {
+      "round": 4,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 16.335699008777738
+    },
+    {
+      "round": 4,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 0.5017789080739021
+    },
+    {
+      "round": 4,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 4.186882171779871
+    },
+    {
+      "round": 4,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q3_shipping_priority",
+      "reward": 2.4936499539762735
+    },
+    {
+      "round": 4,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 2.266789631297191
+    },
+    {
+      "round": 5,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 5.641520023345947
+    },
+    {
+      "round": 5,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 9.414674481377006
+    },
+    {
+      "round": 5,
+      "event": "q_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "reward": 1.391989877447486
+    },
+    {
+      "round": 5,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 4.477809742093086
+    },
+    {
+      "round": 5,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 6.93294988013804
+    },
+    {
+      "round": 5,
+      "event": "q_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_value": 1.391989877447486
+    },
+    {
+      "round": 5,
+      "event": "q_apply",
+      "index": "idx_c_nationkey_custkey",
+      "template": "q5_regional_revenue",
+      "reward": 1.8213298171758652
+    },
+    {
+      "round": 5,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 4.886999765100579
+    },
+    {
+      "round": 6,
+      "event": "q_apply",
+      "index": "idx_s_nationkey_suppkey",
+      "template": "q5_regional_revenue",
+      "reward": 1.8539601005613804
+    },
+    {
+      "round": 6,
+      "event": "q_drop",
+      "index": "idx_c_nationkey_custkey",
+      "estimated_value": 1.8213298171758652
+    },
+    {
+      "round": 6,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 2.8614290058612823
+    },
+    {
+      "round": 6,
+      "event": "q_drop",
+      "index": "idx_s_nationkey_suppkey",
+      "estimated_value": 1.8539601005613804
+    },
+    {
+      "round": 6,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 5.960648879408836
+    },
+    {
+      "round": 6,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 2.415449474938214
+    },
+    {
+      "round": 6,
+      "event": "q_apply",
+      "index": "idx_l_suppkey_orderkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.549140015617013
+    },
+    {
+      "round": 6,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 5.040378210001758
+    },
+    {
+      "round": 6,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q5_regional_revenue",
+      "reward": 2.307699993252754
+    },
+    {
+      "round": 6,
+      "event": "q_drop",
+      "index": "idx_l_suppkey_orderkey",
+      "estimated_value": 2.549140015617013
+    },
+    {
+      "round": 6,
+      "event": "q_apply",
+      "index": "idx_l_suppkey_orderkey",
+      "template": "q5_regional_revenue",
+      "reward": 1.920230919495225
+    },
+    {
+      "round": 6,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 3.674039101627256
+    },
+    {
+      "round": 6,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 8.105389075353742
+    },
+    {
+      "round": 6,
+      "event": "q_drop",
+      "index": "idx_l_suppkey_orderkey",
+      "estimated_value": 2.234685467556119
+    },
+    {
+      "round": 6,
+      "event": "q_apply",
+      "index": "idx_s_nationkey_suppkey",
+      "template": "q5_regional_revenue",
+      "reward": 0.01406017690896988
+    },
+    {
+      "round": 6,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 3.865602280711755
+    },
+    {
+      "round": 6,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q5_regional_revenue",
+      "reward": 5.671988939866424
+    },
+    {
+      "round": 6,
+      "event": "q_drop",
+      "index": "idx_s_nationkey_suppkey",
+      "estimated_value": 0.9340101387351751
+    },
+    {
+      "round": 6,
+      "event": "q_apply",
+      "index": "idx_c_nationkey_custkey",
+      "template": "q5_regional_revenue",
+      "reward": 0.5749298725277185
+    },
+    {
+      "round": 6,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 4.7066745173651725
+    },
+    {
+      "round": 6,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q5_regional_revenue",
+      "reward": 2.603638917207718
+    },
+    {
+      "round": 6,
+      "event": "q_drop",
+      "index": "idx_c_nationkey_custkey",
+      "estimated_value": 1.1981298448517919
+    },
+    {
+      "round": 7,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "reward": 6.252269027754664
+    },
+    {
+      "round": 7,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 4.475640259139861
+    },
+    {
+      "round": 7,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 7.464659865945578
+    },
+    {
+      "round": 7,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 5.019281787099317
+    },
+    {
+      "round": 7,
+      "event": "q_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.0850589498877525
+    },
+    {
+      "round": 7,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 4.589037775682907
+    },
+    {
+      "round": 7,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q5_regional_revenue",
+      "reward": 1.8051199149340391
+    },
+    {
+      "round": 7,
+      "event": "q_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_value": 1.7385244136676192
+    },
+    {
+      "round": 7,
+      "event": "q_apply",
+      "index": "idx_l_suppkey_orderkey",
+      "template": "q5_regional_revenue",
+      "reward": 3.9154908154159784
+    },
+    {
+      "round": 7,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 4.3737057712860405
+    },
+    {
+      "round": 7,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 6.927470210939646
+    },
+    {
+      "round": 7,
+      "event": "q_drop",
+      "index": "idx_l_suppkey_orderkey",
+      "estimated_value": 2.7949539168427386
+    },
+    {
+      "round": 7,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q3_shipping_priority",
+      "reward": 1.1102701537311077
+    },
+    {
+      "round": 7,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 4.4375643017701805
+    },
+    {
+      "round": 7,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 3.962338902056217
+    },
+    {
+      "round": 7,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 4.751679347828031
+    },
+    {
+      "round": 8,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "reward": 6.5006299410015345
+    },
+    {
+      "round": 8,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 4.355033494489776
+    },
+    {
+      "round": 8,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 6.664479151368141
+    },
+    {
+      "round": 8,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 4.460583673790097
+    },
+    {
+      "round": 8,
+      "event": "q_apply",
+      "index": "idx_l_suppkey_orderkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.2955709137022495
+    },
+    {
+      "round": 8,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 4.398846998810768
+    },
+    {
+      "round": 8,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q5_regional_revenue",
+      "reward": 1.9604500848799944
+    },
+    {
+      "round": 8,
+      "event": "q_drop",
+      "index": "idx_l_suppkey_orderkey",
+      "estimated_value": 2.6701081660576165
+    },
+    {
+      "round": 8,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 3.3296288456767797
+    },
+    {
+      "round": 8,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 4.285180813167244
+    },
+    {
+      "round": 8,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 6.318308878690004
+    },
+    {
+      "round": 8,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 2.598285349085927
+    },
+    {
+      "round": 8,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "reward": 6.593190133571625
+    },
+    {
+      "round": 8,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 4.308939537105079
+    },
+    {
+      "round": 8,
+      "event": "q_apply",
+      "index": "idx_l_discount_shipdate_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 2.8328399639576674
+    },
+    {
+      "round": 8,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 4.4967071153223515
+    },
+    {
+      "round": 8,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 4.552990198135376
+    },
+    {
+      "round": 8,
+      "event": "q_drop",
+      "index": "idx_l_discount_shipdate_quantity",
+      "estimated_value": 1.4194149989634752
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "reward": 6.948939990252256
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 4.266257061889129
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 4.607690032571554
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 4.156057781074196
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_l_discount_shipdate_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 0.5335588939487934
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 4.231088911183178
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.62902001850307
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_l_discount_shipdate_quantity",
+      "estimated_value": 1.124129630625248
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 2.947848988696933
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_value": 2.0353562819461026
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 8.436209987848997
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 2.6565459556877613
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "reward": 5.970569793134928
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 4.319958027917892
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 5.897679831832647
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_l_shipmode_receipt_commit",
+      "estimated_value": 5.970569793134928
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_l_suppkey_orderkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.2080400958657265
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 4.323709302800982
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q10_returned_customers",
+      "reward": 1.7552899662405252
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_l_suppkey_orderkey",
+      "estimated_value": 2.5776945520192385
+    },
+    {
+      "round": 9,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q3_shipping_priority",
+      "reward": 0.8014698978513479
+    },
+    {
+      "round": 9,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 3.467569523947496
+    },
+    {
+      "round": 10,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 6.7353087943047285
+    },
+    {
+      "round": 10,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 4.097502256627195
+    },
+    {
+      "round": 10,
+      "event": "q_apply",
+      "index": "idx_l_returnflag_orderkey",
+      "template": "q10_returned_customers",
+      "reward": 5.183629924431443
+    },
+    {
+      "round": 10,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 3.4853041491091803
+    },
+    {
+      "round": 10,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "reward": 2.3316098377108574
+    },
+    {
+      "round": 10,
+      "event": "q_drop",
+      "index": "idx_l_returnflag_orderkey",
+      "estimated_value": 5.183629924431443
+    },
+    {
+      "round": 10,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 8.412739029154181
+    },
+    {
+      "round": 10,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 3.6732875130837783
+    },
+    {
+      "round": 10,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 3.2268709037452936
+    },
+    {
+      "round": 10,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 3.53060057223366
+    },
+    {
+      "round": 10,
+      "event": "q_apply",
+      "index": "idx_l_returnflag_orderkey",
+      "template": "q10_returned_customers",
+      "reward": 5.493159173056483
+    },
+    {
+      "round": 10,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 2.7380209482674087
+    },
+    {
+      "round": 10,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 6.596820196136832
+    },
+    {
+      "round": 10,
+      "event": "q_drop",
+      "index": "idx_l_returnflag_orderkey",
+      "estimated_value": 5.338394548743963
+    },
+    {
+      "round": 10,
+      "event": "q_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "reward": 6.136429961770773
+    },
+    {
+      "round": 10,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 3.5411020391620696
+    },
+    {
+      "round": 10,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q5_regional_revenue",
+      "reward": 2.1087999921292067
+    },
+    {
+      "round": 10,
+      "event": "q_drop",
+      "index": "idx_l_shipmode_receipt_commit",
+      "estimated_value": 6.05349987745285
+    },
+    {
+      "round": 10,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 3.3176399301737547
+    },
+    {
+      "round": 10,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 3.4988253959454596
+    },
+    {
+      "round": 10,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 4.555779974907637
+    },
+    {
+      "round": 10,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 2.810473321005702
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_l_returnflag_orderkey",
+      "template": "q10_returned_customers",
+      "reward": 5.175020080059767
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 3.4759292593373665
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 3.298392053693533
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_l_returnflag_orderkey",
+      "estimated_value": 5.283936392515898
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_c_nationkey_custkey",
+      "template": "q5_regional_revenue",
+      "reward": 1.8137390725314617
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 2.864686513526572
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_l_partkey_shipdate",
+      "template": "q14_promo_revenue",
+      "reward": 1.454818993806839
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_c_nationkey_custkey",
+      "estimated_value": 1.4033329207450151
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_l_returnflag_orderkey",
+      "template": "q10_returned_customers",
+      "reward": 5.3600401151925325
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_l_partkey_shipdate",
+      "estimated_value": 1.454818993806839
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "reward": 5.850830115377903
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_l_returnflag_orderkey",
+      "estimated_value": 5.3029623231850564
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.128259977325797
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_l_shipmode_receipt_commit",
+      "estimated_value": 5.985943290094535
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_s_nationkey_suppkey",
+      "template": "q5_regional_revenue",
+      "reward": 1.730040181428194
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_value": 2.0585822057910264
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "reward": 6.151190027594566
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_s_nationkey_suppkey",
+      "estimated_value": 1.1993534862995148
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 5.186691181734204
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_l_shipmode_receipt_commit",
+      "estimated_value": 6.0272549744695425
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 4.2726402170956135
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 3.464673850403139
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "reward": 6.946019129827619
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 3.0054818838834763
+    },
+    {
+      "round": 11,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 7.145419949665666
+    },
+    {
+      "round": 11,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 3.775011791731231
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_l_returnflag_orderkey",
+      "template": "q10_returned_customers",
+      "reward": 5.1438589580357075
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 3.482784546128866
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 2.7905891183763742
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_l_returnflag_orderkey",
+      "estimated_value": 5.271141650155187
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "reward": 6.604749010875821
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 2.985946177928285
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_l_discount_shipdate_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 1.4209698420017958
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 3.82329555369714
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_l_suppkey_orderkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.0802700892090797
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_l_discount_shipdate_quantity",
+      "estimated_value": 1.198339683469385
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "reward": 6.633478915318847
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_l_suppkey_orderkey",
+      "estimated_value": 2.494790474884212
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "reward": 5.92506886459887
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_value": 3.861303994199261
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 8.984709158539772
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_l_shipmode_receipt_commit",
+      "estimated_value": 6.006817752495408
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.88221868686378
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 3.5249317006673664
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q5_regional_revenue",
+      "reward": 2.552690915763378
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_value": 2.223309502005577
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_p_type_partkey",
+      "template": "q14_promo_revenue",
+      "reward": 1.4250611420720816
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 3.5158717613999864
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_c_nationkey_custkey",
+      "template": "q5_regional_revenue",
+      "reward": 1.6199396923184395
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_p_type_partkey",
+      "estimated_value": 1.4250611420720816
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "reward": 6.134110037237406
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_c_nationkey_custkey",
+      "estimated_value": 1.4574846136383712
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "reward": 2.4780791718512774
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_value": 3.516639155291376
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_l_shipdate_discount_quantity",
+      "template": "q6_discount_revenue",
+      "reward": 3.197590121999383
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_value": 2.2657711136465273
+    },
+    {
+      "round": 12,
+      "event": "q_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q5_regional_revenue",
+      "reward": 2.2027292288839817
+    },
+    {
+      "round": 12,
+      "event": "q_drop",
+      "index": "idx_l_shipdate_discount_quantity",
+      "estimated_value": 3.0035831732675433
+    }
+  ],
+  "exec_memory_no_replay": [
+    {
+      "round": 1,
+      "event": "code_memory_roundtrip",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_no_replay_memory/executable_memory.py",
+      "active_indexes": [],
+      "replay_items": 1
+    },
+    {
+      "round": 1,
+      "event": "code_memory_loaded_before_decision",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_no_replay_memory/executable_memory.py",
+      "active_indexes": [],
+      "replay_items": 1
+    },
+    {
+      "round": 2,
+      "event": "code_memory_roundtrip",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_no_replay_memory/executable_memory.py",
+      "active_indexes": [],
+      "replay_items": 2
+    },
+    {
+      "round": 2,
+      "event": "code_memory_loaded_before_decision",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_no_replay_memory/executable_memory.py",
+      "active_indexes": [],
+      "replay_items": 2
+    },
+    {
+      "round": 3,
+      "event": "memory_apply",
+      "index": "idx_l_orderkey_shipdate",
+      "template": "q3_shipping_priority",
+      "before_ms": 16.242579091340303,
+      "after_ms": 8.381590014323592,
+      "replay_items": 4
+    },
+    {
+      "round": 3,
+      "event": "code_memory_roundtrip",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_no_replay_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate"
+      ],
+      "replay_items": 4
+    },
+    {
+      "round": 3,
+      "event": "code_memory_loaded_before_decision",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_no_replay_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate"
+      ],
+      "replay_items": 4
+    },
+    {
+      "round": 4,
+      "event": "code_memory_roundtrip",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_no_replay_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate"
+      ],
+      "replay_items": 6
+    },
+    {
+      "round": 4,
+      "event": "code_memory_loaded_before_decision",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_no_replay_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate"
+      ],
+      "replay_items": 6
+    },
+    {
+      "round": 5,
+      "event": "memory_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q5_regional_revenue",
+      "before_ms": 17.99071882851422,
+      "after_ms": 15.241139102727175,
+      "replay_items": 9
+    },
+    {
+      "round": 5,
+      "event": "code_memory_roundtrip",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_no_replay_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_o_custkey_orderdate"
+      ],
+      "replay_items": 9
+    },
+    {
+      "round": 5,
+      "event": "code_memory_loaded_before_decision",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_no_replay_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_o_custkey_orderdate"
+      ],
+      "replay_items": 9
+    },
+    {
+      "round": 6,
+      "event": "memory_apply",
+      "index": "idx_c_mktsegment_custkey",
+      "template": "q3_shipping_priority",
+      "before_ms": 10.431388858705759,
+      "after_ms": 3.125610062852502,
+      "replay_items": 11
+    },
+    {
+      "round": 6,
+      "event": "memory_apply",
+      "index": "idx_l_suppkey_orderkey",
+      "template": "q5_regional_revenue",
+      "before_ms": 17.70692807622254,
+      "after_ms": 15.195818850770593,
+      "replay_items": 12
+    },
+    {
+      "round": 6,
+      "event": "memory_min_harm_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_harm": -9.425760246813297,
+      "replay_items": 12
+    },
+    {
+      "round": 6,
+      "event": "code_memory_roundtrip",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_no_replay_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_c_mktsegment_custkey",
+        "idx_l_orderkey_shipdate",
+        "idx_l_suppkey_orderkey"
+      ],
+      "replay_items": 12
+    },
+    {
+      "round": 6,
+      "event": "code_memory_loaded_before_decision",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_no_replay_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_c_mktsegment_custkey",
+        "idx_l_orderkey_shipdate",
+        "idx_l_suppkey_orderkey"
+      ],
+      "replay_items": 12
+    },
+    {
+      "round": 7,
+      "event": "memory_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "before_ms": 9.187079034745693,
+      "after_ms": 2.855689963325858,
+      "replay_items": 14
+    },
+    {
+      "round": 7,
+      "event": "memory_min_harm_drop",
+      "index": "idx_l_suppkey_orderkey",
+      "estimated_harm": -11.712066130712628,
+      "replay_items": 14
+    },
+    {
+      "round": 7,
+      "event": "memory_apply",
+      "index": "idx_l_suppkey_orderkey",
+      "template": "q5_regional_revenue",
+      "before_ms": 17.636778997257352,
+      "after_ms": 15.360289020463824,
+      "replay_items": 15
+    },
+    {
+      "round": 7,
+      "event": "memory_min_harm_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_harm": -8.158977376297116,
+      "replay_items": 15
+    },
+    {
+      "round": 7,
+      "event": "memory_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "before_ms": 9.213138837367296,
+      "after_ms": 2.5977801997214556,
+      "replay_items": 16
+    },
+    {
+      "round": 7,
+      "event": "memory_min_harm_drop",
+      "index": "idx_c_mktsegment_custkey",
+      "estimated_harm": -28.004549676552415,
+      "replay_items": 16
+    },
+    {
+      "round": 7,
+      "event": "code_memory_roundtrip",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_no_replay_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_l_suppkey_orderkey",
+        "idx_o_orderdate_custkey"
+      ],
+      "replay_items": 16
+    },
+    {
+      "round": 7,
+      "event": "code_memory_loaded_before_decision",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_no_replay_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_l_suppkey_orderkey",
+        "idx_o_orderdate_custkey"
+      ],
+      "replay_items": 16
+    },
+    {
+      "round": 8,
+      "event": "memory_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "before_ms": 9.023088961839676,
+      "after_ms": 6.842189002782106,
+      "replay_items": 18
+    },
+    {
+      "round": 8,
+      "event": "memory_min_harm_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_harm": -10.96538663841784,
+      "replay_items": 18
+    },
+    {
+      "round": 8,
+      "event": "memory_apply",
+      "index": "idx_c_nationkey_custkey",
+      "template": "q5_regional_revenue",
+      "before_ms": 17.05223903991282,
+      "after_ms": 15.25731896981597,
+      "replay_items": 19
+    },
+    {
+      "round": 8,
+      "event": "memory_min_harm_drop",
+      "index": "idx_l_suppkey_orderkey",
+      "estimated_harm": -18.825210398063064,
+      "replay_items": 19
+    },
+    {
+      "round": 8,
+      "event": "memory_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "before_ms": 9.025919018313289,
+      "after_ms": 2.171989995986223,
+      "replay_items": 20
+    },
+    {
+      "round": 8,
+      "event": "memory_min_harm_drop",
+      "index": "idx_c_nationkey_custkey",
+      "estimated_harm": -28.569716960191727,
+      "replay_items": 20
+    },
+    {
+      "round": 8,
+      "event": "code_memory_roundtrip",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_no_replay_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_o_custkey_orderdate",
+        "idx_o_orderdate_custkey"
+      ],
+      "replay_items": 20
+    },
+    {
+      "round": 8,
+      "event": "code_memory_loaded_before_decision",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_no_replay_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_o_custkey_orderdate",
+        "idx_o_orderdate_custkey"
+      ],
+      "replay_items": 20
+    },
+    {
+      "round": 9,
+      "event": "memory_apply",
+      "index": "idx_c_mktsegment_custkey",
+      "template": "q3_shipping_priority",
+      "before_ms": 6.489278981462121,
+      "after_ms": 1.5714589972048998,
+      "replay_items": 22
+    },
+    {
+      "round": 9,
+      "event": "memory_min_harm_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_harm": -7.991603342816234,
+      "replay_items": 22
+    },
+    {
+      "round": 9,
+      "event": "memory_apply",
+      "index": "idx_n_regionkey_nationkey",
+      "template": "q5_regional_revenue",
+      "before_ms": 17.661268822848797,
+      "after_ms": 15.486789867281914,
+      "replay_items": 23
+    },
+    {
+      "round": 9,
+      "event": "memory_min_harm_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_harm": -3.3774026669561863,
+      "replay_items": 23
+    },
+    {
+      "round": 9,
+      "event": "memory_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "before_ms": 9.079140145331621,
+      "after_ms": 2.2135500330477953,
+      "replay_items": 24
+    },
+    {
+      "round": 9,
+      "event": "memory_min_harm_drop",
+      "index": "idx_n_regionkey_nationkey",
+      "estimated_harm": -173.5893598292023,
+      "replay_items": 24
+    },
+    {
+      "round": 9,
+      "event": "memory_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "before_ms": 8.8401990942657,
+      "after_ms": 3.1969898846000433,
+      "replay_items": 25
+    },
+    {
+      "round": 9,
+      "event": "memory_min_harm_drop",
+      "index": "idx_c_mktsegment_custkey",
+      "estimated_harm": -187.30871295556426,
+      "replay_items": 25
+    },
+    {
+      "round": 9,
+      "event": "code_memory_roundtrip",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_no_replay_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_l_shipmode_receipt_commit",
+        "idx_o_orderdate_custkey"
+      ],
+      "replay_items": 25
+    },
+    {
+      "round": 9,
+      "event": "code_memory_loaded_before_decision",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_no_replay_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_l_shipmode_receipt_commit",
+        "idx_o_orderdate_custkey"
+      ],
+      "replay_items": 25
+    },
+    {
+      "round": 10,
+      "event": "memory_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "before_ms": 9.150269906967878,
+      "after_ms": 6.817630026489496,
+      "replay_items": 27
+    },
+    {
+      "round": 10,
+      "event": "memory_min_harm_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_harm": -14.809469925239682,
+      "replay_items": 27
+    },
+    {
+      "round": 10,
+      "event": "memory_apply",
+      "index": "idx_l_suppkey_orderkey",
+      "template": "q5_regional_revenue",
+      "before_ms": 18.126078881323338,
+      "after_ms": 15.437419060617685,
+      "replay_items": 28
+    },
+    {
+      "round": 10,
+      "event": "memory_min_harm_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_harm": -18.968999851495028,
+      "replay_items": 28
+    },
+    {
+      "round": 10,
+      "event": "memory_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "before_ms": 9.078718954697251,
+      "after_ms": 2.5664998684078455,
+      "replay_items": 29
+    },
+    {
+      "round": 10,
+      "event": "memory_min_harm_drop",
+      "index": "idx_l_suppkey_orderkey",
+      "estimated_harm": -25.36673191934824,
+      "replay_items": 29
+    },
+    {
+      "round": 10,
+      "event": "code_memory_roundtrip",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_no_replay_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_l_shipmode_receipt_commit",
+        "idx_o_orderdate_custkey"
+      ],
+      "replay_items": 30
+    },
+    {
+      "round": 10,
+      "event": "code_memory_loaded_before_decision",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_no_replay_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_l_shipmode_receipt_commit",
+        "idx_o_orderdate_custkey"
+      ],
+      "replay_items": 30
+    },
+    {
+      "round": 11,
+      "event": "memory_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "before_ms": 15.157199930399656,
+      "after_ms": 10.05774992518127,
+      "replay_items": 32
+    },
+    {
+      "round": 11,
+      "event": "memory_min_harm_drop",
+      "index": "idx_l_shipmode_receipt_commit",
+      "estimated_harm": -18.880016868934035,
+      "replay_items": 32
+    },
+    {
+      "round": 11,
+      "event": "memory_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "before_ms": 6.883480120450258,
+      "after_ms": 1.8077101558446884,
+      "replay_items": 35
+    },
+    {
+      "round": 11,
+      "event": "memory_min_harm_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_harm": -32.63282496482134,
+      "replay_items": 35
+    },
+    {
+      "round": 11,
+      "event": "code_memory_roundtrip",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_no_replay_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_l_shipmode_receipt_commit",
+        "idx_o_orderdate_custkey"
+      ],
+      "replay_items": 36
+    },
+    {
+      "round": 11,
+      "event": "code_memory_loaded_before_decision",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_no_replay_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_l_shipmode_receipt_commit",
+        "idx_o_orderdate_custkey"
+      ],
+      "replay_items": 36
+    },
+    {
+      "round": 12,
+      "event": "memory_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "before_ms": 12.29851902462542,
+      "after_ms": 8.771130116656423,
+      "replay_items": 38
+    },
+    {
+      "round": 12,
+      "event": "memory_min_harm_drop",
+      "index": "idx_o_orderdate_custkey",
+      "estimated_harm": -15.587277011945844,
+      "replay_items": 38
+    },
+    {
+      "round": 12,
+      "event": "memory_apply",
+      "index": "idx_c_nationkey_custkey",
+      "template": "q5_regional_revenue",
+      "before_ms": 17.630079062655568,
+      "after_ms": 15.291799092665315,
+      "replay_items": 39
+    },
+    {
+      "round": 12,
+      "event": "memory_min_harm_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_harm": -21.006331779062748,
+      "replay_items": 39
+    },
+    {
+      "round": 12,
+      "event": "memory_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "before_ms": 8.861979003995657,
+      "after_ms": 2.4132600519806147,
+      "replay_items": 40
+    },
+    {
+      "round": 12,
+      "event": "memory_min_harm_drop",
+      "index": "idx_c_nationkey_custkey",
+      "estimated_harm": -32.115568639710546,
+      "replay_items": 40
+    },
+    {
+      "round": 12,
+      "event": "code_memory_roundtrip",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_no_replay_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_l_shipmode_receipt_commit",
+        "idx_o_orderdate_custkey"
+      ],
+      "replay_items": 42
+    }
+  ],
+  "exec_memory": [
+    {
+      "round": 1,
+      "event": "code_memory_roundtrip",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_memory/executable_memory.py",
+      "active_indexes": [],
+      "replay_items": 1
+    },
+    {
+      "round": 1,
+      "event": "code_memory_loaded_before_decision",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_memory/executable_memory.py",
+      "active_indexes": [],
+      "replay_items": 1
+    },
+    {
+      "round": 2,
+      "event": "code_memory_roundtrip",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_memory/executable_memory.py",
+      "active_indexes": [],
+      "replay_items": 2
+    },
+    {
+      "round": 2,
+      "event": "code_memory_loaded_before_decision",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_memory/executable_memory.py",
+      "active_indexes": [],
+      "replay_items": 2
+    },
+    {
+      "round": 3,
+      "event": "memory_apply",
+      "index": "idx_l_orderkey_shipdate",
+      "template": "q3_shipping_priority",
+      "before_ms": 16.319338930770755,
+      "after_ms": 8.293519029393792,
+      "replay_items": 4
+    },
+    {
+      "round": 3,
+      "event": "code_memory_roundtrip",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate"
+      ],
+      "replay_items": 4
+    },
+    {
+      "round": 3,
+      "event": "code_memory_loaded_before_decision",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate"
+      ],
+      "replay_items": 4
+    },
+    {
+      "round": 4,
+      "event": "code_memory_roundtrip",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate"
+      ],
+      "replay_items": 6
+    },
+    {
+      "round": 4,
+      "event": "code_memory_loaded_before_decision",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate"
+      ],
+      "replay_items": 6
+    },
+    {
+      "round": 5,
+      "event": "memory_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q5_regional_revenue",
+      "before_ms": 17.39907916635275,
+      "after_ms": 15.179998939856887,
+      "replay_items": 9
+    },
+    {
+      "round": 5,
+      "event": "code_memory_roundtrip",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_o_custkey_orderdate"
+      ],
+      "replay_items": 9
+    },
+    {
+      "round": 5,
+      "event": "code_memory_loaded_before_decision",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_o_custkey_orderdate"
+      ],
+      "replay_items": 9
+    },
+    {
+      "round": 6,
+      "event": "memory_apply",
+      "index": "idx_c_mktsegment_custkey",
+      "template": "q3_shipping_priority",
+      "before_ms": 10.139059973880649,
+      "after_ms": 3.646420082077384,
+      "replay_items": 11
+    },
+    {
+      "round": 6,
+      "event": "memory_apply",
+      "index": "idx_l_suppkey_orderkey",
+      "template": "q5_regional_revenue",
+      "before_ms": 17.535939114168286,
+      "after_ms": 15.242869034409523,
+      "replay_items": 12
+    },
+    {
+      "round": 6,
+      "event": "memory_min_harm_drop",
+      "index": "idx_c_mktsegment_custkey",
+      "estimated_harm": -0.3364297281950712,
+      "replay_items": 12
+    },
+    {
+      "round": 6,
+      "event": "code_memory_roundtrip",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_l_suppkey_orderkey",
+        "idx_o_custkey_orderdate"
+      ],
+      "replay_items": 12
+    },
+    {
+      "round": 6,
+      "event": "code_memory_loaded_before_decision",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_l_suppkey_orderkey",
+        "idx_o_custkey_orderdate"
+      ],
+      "replay_items": 12
+    },
+    {
+      "round": 7,
+      "event": "memory_apply",
+      "index": "idx_c_mktsegment_custkey",
+      "template": "q3_shipping_priority",
+      "before_ms": 9.443219052627683,
+      "after_ms": 2.9463099781423807,
+      "replay_items": 14
+    },
+    {
+      "round": 7,
+      "event": "memory_min_harm_drop",
+      "index": "idx_l_suppkey_orderkey",
+      "estimated_harm": -8.039834316819906,
+      "replay_items": 14
+    },
+    {
+      "round": 7,
+      "event": "memory_apply",
+      "index": "idx_l_suppkey_orderkey",
+      "template": "q5_regional_revenue",
+      "before_ms": 17.742428928613663,
+      "after_ms": 15.062519116327167,
+      "replay_items": 15
+    },
+    {
+      "round": 7,
+      "event": "memory_min_harm_drop",
+      "index": "idx_c_mktsegment_custkey",
+      "estimated_harm": 5.870895557105541,
+      "replay_items": 15
+    },
+    {
+      "round": 7,
+      "event": "memory_apply",
+      "index": "idx_o_orderdate_custkey",
+      "template": "q10_returned_customers",
+      "before_ms": 8.855890017002821,
+      "after_ms": 2.081759972497821,
+      "replay_items": 16
+    },
+    {
+      "round": 7,
+      "event": "memory_min_harm_drop",
+      "index": "idx_l_suppkey_orderkey",
+      "estimated_harm": -2.2149285580962896,
+      "replay_items": 16
+    },
+    {
+      "round": 7,
+      "event": "code_memory_roundtrip",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_o_custkey_orderdate",
+        "idx_o_orderdate_custkey"
+      ],
+      "replay_items": 16
+    },
+    {
+      "round": 7,
+      "event": "code_memory_loaded_before_decision",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_o_custkey_orderdate",
+        "idx_o_orderdate_custkey"
+      ],
+      "replay_items": 16
+    },
+    {
+      "round": 8,
+      "event": "memory_apply",
+      "index": "idx_c_mktsegment_custkey",
+      "template": "q3_shipping_priority",
+      "before_ms": 8.822809904813766,
+      "after_ms": 2.848290139809251,
+      "replay_items": 18
+    },
+    {
+      "round": 8,
+      "event": "memory_min_harm_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_harm": 11.424831680953503,
+      "replay_items": 18
+    },
+    {
+      "round": 8,
+      "event": "code_memory_roundtrip",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_c_mktsegment_custkey",
+        "idx_l_orderkey_shipdate",
+        "idx_o_orderdate_custkey"
+      ],
+      "replay_items": 20
+    },
+    {
+      "round": 8,
+      "event": "code_memory_loaded_before_decision",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_c_mktsegment_custkey",
+        "idx_l_orderkey_shipdate",
+        "idx_o_orderdate_custkey"
+      ],
+      "replay_items": 20
+    },
+    {
+      "round": 9,
+      "event": "memory_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "before_ms": 6.552898790687323,
+      "after_ms": 1.4904290437698364,
+      "replay_items": 22
+    },
+    {
+      "round": 9,
+      "event": "memory_min_harm_drop",
+      "index": "idx_c_mktsegment_custkey",
+      "estimated_harm": 11.356283862143755,
+      "replay_items": 22
+    },
+    {
+      "round": 9,
+      "event": "memory_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "before_ms": 8.593769976869226,
+      "after_ms": 2.9311799444258213,
+      "replay_items": 25
+    },
+    {
+      "round": 9,
+      "event": "memory_min_harm_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_harm": -8.507705921307206,
+      "replay_items": 25
+    },
+    {
+      "round": 9,
+      "event": "code_memory_roundtrip",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_l_shipmode_receipt_commit",
+        "idx_o_orderdate_custkey"
+      ],
+      "replay_items": 25
+    },
+    {
+      "round": 9,
+      "event": "code_memory_loaded_before_decision",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_l_shipmode_receipt_commit",
+        "idx_o_orderdate_custkey"
+      ],
+      "replay_items": 25
+    },
+    {
+      "round": 10,
+      "event": "memory_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "before_ms": 9.024888975545764,
+      "after_ms": 6.946610054001212,
+      "replay_items": 27
+    },
+    {
+      "round": 10,
+      "event": "memory_min_harm_drop",
+      "index": "idx_l_shipmode_receipt_commit",
+      "estimated_harm": -1.768882367759943,
+      "replay_items": 27
+    },
+    {
+      "round": 10,
+      "event": "memory_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "before_ms": 8.482689969241619,
+      "after_ms": 2.9394899029284716,
+      "replay_items": 30
+    },
+    {
+      "round": 10,
+      "event": "memory_min_harm_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_harm": -8.38404706120491,
+      "replay_items": 30
+    },
+    {
+      "round": 10,
+      "event": "code_memory_roundtrip",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_l_shipmode_receipt_commit",
+        "idx_o_orderdate_custkey"
+      ],
+      "replay_items": 30
+    },
+    {
+      "round": 10,
+      "event": "code_memory_loaded_before_decision",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_l_shipmode_receipt_commit",
+        "idx_o_orderdate_custkey"
+      ],
+      "replay_items": 30
+    },
+    {
+      "round": 11,
+      "event": "memory_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "before_ms": 13.34275002591312,
+      "after_ms": 9.989869082346559,
+      "replay_items": 32
+    },
+    {
+      "round": 11,
+      "event": "memory_min_harm_drop",
+      "index": "idx_l_shipmode_receipt_commit",
+      "estimated_harm": 10.170778825879097,
+      "replay_items": 32
+    },
+    {
+      "round": 11,
+      "event": "memory_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "before_ms": 6.568680051714182,
+      "after_ms": 1.3875099830329418,
+      "replay_items": 35
+    },
+    {
+      "round": 11,
+      "event": "memory_min_harm_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_harm": -2.746185287833214,
+      "replay_items": 35
+    },
+    {
+      "round": 11,
+      "event": "code_memory_roundtrip",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_l_shipmode_receipt_commit",
+        "idx_o_orderdate_custkey"
+      ],
+      "replay_items": 36
+    },
+    {
+      "round": 11,
+      "event": "code_memory_loaded_before_decision",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_l_shipmode_receipt_commit",
+        "idx_o_orderdate_custkey"
+      ],
+      "replay_items": 36
+    },
+    {
+      "round": 12,
+      "event": "memory_apply",
+      "index": "idx_o_custkey_orderdate",
+      "template": "q3_shipping_priority",
+      "before_ms": 12.778840027749538,
+      "after_ms": 9.06698009930551,
+      "replay_items": 38
+    },
+    {
+      "round": 12,
+      "event": "memory_min_harm_drop",
+      "index": "idx_l_shipmode_receipt_commit",
+      "estimated_harm": 3.8445563837885857,
+      "replay_items": 38
+    },
+    {
+      "round": 12,
+      "event": "memory_apply",
+      "index": "idx_l_shipmode_receipt_commit",
+      "template": "q12_shipmode_priority",
+      "before_ms": 8.738928940147161,
+      "after_ms": 3.097238950431347,
+      "replay_items": 41
+    },
+    {
+      "round": 12,
+      "event": "memory_min_harm_drop",
+      "index": "idx_o_custkey_orderdate",
+      "estimated_harm": -2.893610391765833,
+      "replay_items": 41
+    },
+    {
+      "round": 12,
+      "event": "code_memory_roundtrip",
+      "module": "<ARTIFACT_ROOT>/results/causal_no_leak_multiseed_scale1_budget3/seed10/exec_memory_memory/executable_memory.py",
+      "active_indexes": [
+        "idx_l_orderkey_shipdate",
+        "idx_l_shipmode_receipt_commit",
+        "idx_o_orderdate_custkey"
+      ],
+      "replay_items": 42
+    }
+  ],
+  "validation_greedy_budget": [
+    {
+      "round": 1,
+      "event": "validation_greedy_apply",
+      "index": "idx_l_shipdate_discount_quantity"
+    },
+    {
+      "round": 1,
+      "event": "validation_greedy_apply",
+      "index": "idx_l_discount_shipdate_quantity"
+    },
+    {
+      "round": 3,
+      "event": "validation_greedy_drop",
+      "index": "idx_l_discount_shipdate_quantity"
+    },
+    {
+      "round": 3,
+      "event": "validation_greedy_drop",
+      "index": "idx_l_shipdate_discount_quantity"
+    },
+    {
+      "round": 3,
+      "event": "validation_greedy_apply",
+      "index": "idx_c_mktsegment_custkey"
+    },
+    {
+      "round": 3,
+      "event": "validation_greedy_apply",
+      "index": "idx_o_custkey_orderdate"
+    },
+    {
+      "round": 3,
+      "event": "validation_greedy_apply",
+      "index": "idx_l_orderkey_shipdate"
+    },
+    {
+      "round": 5,
+      "event": "validation_greedy_drop",
+      "index": "idx_c_mktsegment_custkey"
+    },
+    {
+      "round": 5,
+      "event": "validation_greedy_drop",
+      "index": "idx_o_custkey_orderdate"
+    },
+    {
+      "round": 5,
+      "event": "validation_greedy_apply",
+      "index": "idx_l_shipdate_discount_quantity"
+    },
+    {
+      "round": 5,
+      "event": "validation_greedy_apply",
+      "index": "idx_o_orderdate_custkey"
+    },
+    {
+      "round": 7,
+      "event": "validation_greedy_drop",
+      "index": "idx_l_shipdate_discount_quantity"
+    },
+    {
+      "round": 7,
+      "event": "validation_greedy_apply",
+      "index": "idx_l_returnflag_orderkey"
+    },
+    {
+      "round": 9,
+      "event": "validation_greedy_drop",
+      "index": "idx_o_orderdate_custkey"
+    },
+    {
+      "round": 9,
+      "event": "validation_greedy_apply",
+      "index": "idx_l_shipmode_receipt_commit"
+    }
+  ]
+}

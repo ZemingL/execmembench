@@ -1,0 +1,737 @@
+{
+  "created_utc": "2026-05-10T21:33:39Z",
+  "updated_utc": "2026-05-11T07:19:02Z",
+  "project": "execmembench-executable-policy-state",
+  "target": {
+    "venue": "CIKM 2026 Full Research Papers Track",
+    "review_format": "ACM single-blind full research paper draft",
+    "gate": "Codex reviewer and Claude reviewer must both recommend weak accept or better"
+  },
+  "paper": {
+    "tex": "papers/agentic-executable-memory/paper.tex",
+    "pdf": "papers/agentic-executable-memory/paper.pdf",
+    "bibliography": "papers/agentic-executable-memory/references.bib",
+    "full_tex": "papers/agentic-executable-memory-full/paper.tex",
+    "full_pdf": "papers/agentic-executable-memory-full/paper.pdf",
+    "full_bibliography": "papers/agentic-executable-memory-full/references.bib"
+  },
+  "reproduction": {
+    "readme": "README.md",
+    "requirements": "requirements.txt",
+    "core_script": "scripts/reproduce_core.sh",
+    "license": "LICENSE",
+    "citation": "CITATION.cff",
+    "makefile": "Makefile",
+    "dockerfile": "Dockerfile",
+    "dockerignore": ".dockerignore"
+  },
+  "scripts": [
+    "scripts/tpch_lifelong_memory.py",
+    "scripts/rule_transfer_memory.py",
+    "scripts/agent_rule_patch_eval.py",
+    "scripts/mysql_lifelong_memory.py",
+    "scripts/make_fullpaper_assets.py",
+    "scripts/aggregate_tpch_summaries.py",
+    "scripts/paired_tpch_stats.py",
+    "scripts/plot_tpch_aggregate.py",
+    "scripts/mysql_engine_smoke.py"
+  ],
+  "primary_results": [
+    {
+      "path": "results/common_trace_multiseed_scale1_budget3/aggregate_summary.csv",
+      "description": "Current 10-seed shared-online-trace TPC-H-style lifelong benchmark with strict online/validation/test split audit and three-index budget."
+    },
+    {
+      "path": "results/common_trace_multiseed_scale1_budget3/paired_replayguard_vs_qlearning.json",
+      "description": "Paired bootstrap statistics for replay-guarded executable memory vs Q-learning."
+    },
+    {
+      "path": "results/common_trace_multiseed_scale1_budget3/paired_replayguard_vs_probe_bandit.json",
+      "description": "Paired bootstrap statistics for replay-guarded executable memory vs probe-bandit optimizer."
+    },
+    {
+      "path": "results/common_trace_multiseed_scale1_budget3/paired_replayguard_vs_costaware.json",
+      "description": "Paired bootstrap statistics for replay-guarded executable memory vs cost-aware heuristic."
+    },
+    {
+      "path": "results/common_trace_multiseed_scale1_budget3/paired_replayguard_vs_json.json",
+      "description": "Paired bootstrap statistics for replay-guarded executable memory vs JSON state."
+    },
+    {
+      "path": "results/common_trace_budget_sweep/budget4/aggregate_summary.csv",
+      "description": "Five-seed budget-four sensitivity where executable memory improves slow-query violations and footprint relative to probe bandit."
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/aggregate_summary.csv",
+      "description": "Five-seed 60-round catch-up check using replay-guarded executable memory versus Q-learning."
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/paired_exec_vs_qlearning.json",
+      "description": "Paired bootstrap statistics for replay-guarded executable memory versus Q-learning over 60 rounds."
+    },
+    {
+      "path": "results/round60_all_baselines_seed3/aggregate_summary.csv",
+      "description": "Three-seed 60-round all-baseline audit showing strong heuristic and JSON baselines catching up at long horizons."
+    },
+    {
+      "path": "results/rule_transfer_fair_multiseed/aggregate_summary.csv",
+      "description": "Ten-seed executable-rule transfer ablation with exact-state and rule-level baselines."
+    },
+    {
+      "path": "results/agent_rule_patch_infer_seed10/aggregate_summary.csv",
+      "description": "Ten-seed infer-style external coding-agent patch case that asks the agent to infer the reusable rule rather than stating the target composite-index rule."
+    },
+    {
+      "path": "results/agent_rule_patch_infer_seed10/agent_split_audit.json",
+      "description": "Prompt/hidden split audit for the infer-style external coding-agent patch case."
+    },
+    {
+      "path": "results/agent_rule_patch_infer_seed10/paired_agent_vs_q_exact_table.json",
+      "description": "Paired bootstrap statistics for infer-style agent-patched executable memory versus exact Q-table memory."
+    },
+    {
+      "path": "results/agent_rule_patch_seed10/aggregate_summary.csv",
+      "description": "Ten-seed external coding-agent patch case: prompt reveals training families and one validation failure, then evaluates the frozen Python memory on hidden transfer families."
+    },
+    {
+      "path": "results/agent_rule_patch_seed10/agent_split_audit.json",
+      "description": "Prompt/hidden split audit for the external coding-agent patch case."
+    },
+    {
+      "path": "results/agent_rule_patch_seed10/paired_agent_vs_q_exact.json",
+      "description": "Paired bootstrap statistics for agent-patched executable memory vs exact Q-table memory."
+    },
+    {
+      "path": "results/agent_rule_patch_seed10/paired_agent_vs_exec_rule.json",
+      "description": "Paired bootstrap statistics for agent-patched executable memory vs deterministic generated Python rule memory."
+    },
+    {
+      "path": "results/mysql_lifelong_fast_seed5/aggregate_summary.csv",
+      "description": "Five-seed MySQL second-engine ordering check on a smaller analytical workload."
+    },
+    {
+      "path": "results/mysql_fullset_seed3/aggregate_summary.csv",
+      "description": "Three-seed MySQL full-maintainer-set ordering check including JSON state, probe bandit, validation greedy, and replay-guarded executable memory."
+    },
+    {
+      "path": "results/mysql_fullset_seed10_rows120k/aggregate_summary.csv",
+      "description": "Five-seed MySQL 120k-row stress check with the full maintainer set."
+    }
+  ],
+  "documentation": [
+    "docs/artifact_card.md",
+    "docs/benchmark.md",
+    "docs/extending.md",
+    "docs/mysql.md"
+  ],
+  "logs": [
+    "logs/venue_target.md",
+    "logs/public_workload_shortlist.md",
+    "logs/no_leak_strict_results.md",
+    "logs/reviewer_fix_log.md",
+    "logs/subagent_reviews_2026-05-11.md",
+    "logs/fullpaper_review_loop_2026-05-11.md"
+  ],
+  "figures": [
+    "figures/current_main_tight_budget.svg",
+    "figures/rule_transfer_fair_executable_memory.svg",
+    "figures/mysql_lifelong_ordering.svg"
+  ],
+  "artifact_notes": [
+    "The main shared-trace run writes online_trace.json plus split_audit.json for every seed.",
+    "The generated modules under common-trace result directories include executable candidate_score and eviction_harm functions.",
+    "The full-paper draft presents the benchmark and empirical study while reporting tied comparisons against probe-bandit and JSON state; the positive claim is scoped to parameter-only online learners, low-sample drift, and auditable executable state.",
+    "The MySQL 120k result is a second-engine stress and ordering check, not a full replication of the TPC-H-style benchmark.",
+    "The infer-style external coding-agent patch case records prompt, response, generated module, validation log, split audit, and ten-seed hidden-transfer metrics.",
+    "Docker build and docker-run smoke path were validated locally after adding .dockerignore to keep the build context small."
+  ],
+  "artifacts": [
+    {
+      "path": "results/agent_rule_patch_seed10/agent_rule_memory/prompt_attempt1.md",
+      "type": "agent_prompt",
+      "description": "Prompt used for the external coding-agent patch case."
+    },
+    {
+      "path": "results/agent_rule_patch_seed10/agent_rule_memory/response_attempt1.txt",
+      "type": "agent_response",
+      "description": "Raw response from the external coding agent."
+    },
+    {
+      "path": "results/agent_rule_patch_seed10/agent_rule_memory/agent_rule_memory.py",
+      "type": "generated_code_memory",
+      "description": "Frozen Python memory module generated by the external coding agent and evaluated on hidden transfer families."
+    },
+    {
+      "path": "results/agent_rule_patch_seed10/agent_rule_memory/validation_log.json",
+      "type": "validation_log",
+      "description": "Local validation log for the generated agent memory module."
+    },
+    {
+      "path": "data/tpch_style_seed1_scale1.db",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 1 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 1
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed1/metrics_by_round.csv",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 1 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 1
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed1/summary.csv",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 1 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 1
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed1/memory_logs.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 1 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 1
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed1/online_trace.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 1 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 1
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed1/validation_suite.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 1 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 1
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed1/test_suite.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 1 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 1
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed1/split_audit.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 1 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 1
+    },
+    {
+      "path": "data/tpch_style_seed2_scale1.db",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 2 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 2
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed2/metrics_by_round.csv",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 2 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 2
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed2/summary.csv",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 2 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 2
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed2/memory_logs.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 2 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 2
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed2/online_trace.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 2 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 2
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed2/validation_suite.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 2 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 2
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed2/test_suite.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 2 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 2
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed2/split_audit.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 2 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 2
+    },
+    {
+      "path": "results/mysql_fullset_seed10_rows120k/seed1/metrics_by_round.csv",
+      "type": "generated",
+      "description": "Generated by mysql_lifelong_memory.py",
+      "command": "python3 scripts/mysql_lifelong_memory.py --seed 1 --rows 120000 --rounds 12 --budget 3 --threshold-ms 1.0 --test-per-template 4 --max-replay-checks 6",
+      "seed": 1
+    },
+    {
+      "path": "results/mysql_fullset_seed10_rows120k/seed1/summary.csv",
+      "type": "generated",
+      "description": "Generated by mysql_lifelong_memory.py",
+      "command": "python3 scripts/mysql_lifelong_memory.py --seed 1 --rows 120000 --rounds 12 --budget 3 --threshold-ms 1.0 --test-per-template 4 --max-replay-checks 6",
+      "seed": 1
+    },
+    {
+      "path": "results/mysql_fullset_seed10_rows120k/seed1/memory_logs.json",
+      "type": "generated",
+      "description": "Generated by mysql_lifelong_memory.py",
+      "command": "python3 scripts/mysql_lifelong_memory.py --seed 1 --rows 120000 --rounds 12 --budget 3 --threshold-ms 1.0 --test-per-template 4 --max-replay-checks 6",
+      "seed": 1
+    },
+    {
+      "path": "results/mysql_fullset_seed10_rows120k/seed1/test_suite.json",
+      "type": "generated",
+      "description": "Generated by mysql_lifelong_memory.py",
+      "command": "python3 scripts/mysql_lifelong_memory.py --seed 1 --rows 120000 --rounds 12 --budget 3 --threshold-ms 1.0 --test-per-template 4 --max-replay-checks 6",
+      "seed": 1
+    },
+    {
+      "path": "data/tpch_style_seed3_scale1.db",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 3 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 3
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed3/metrics_by_round.csv",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 3 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 3
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed3/summary.csv",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 3 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 3
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed3/memory_logs.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 3 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 3
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed3/online_trace.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 3 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 3
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed3/validation_suite.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 3 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 3
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed3/test_suite.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 3 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 3
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed3/split_audit.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 3 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 3
+    },
+    {
+      "path": "results/mysql_fullset_seed10_rows120k/seed2/metrics_by_round.csv",
+      "type": "generated",
+      "description": "Generated by mysql_lifelong_memory.py",
+      "command": "python3 scripts/mysql_lifelong_memory.py --seed 2 --rows 120000 --rounds 12 --budget 3 --threshold-ms 1.0 --test-per-template 4 --max-replay-checks 6",
+      "seed": 2
+    },
+    {
+      "path": "results/mysql_fullset_seed10_rows120k/seed2/summary.csv",
+      "type": "generated",
+      "description": "Generated by mysql_lifelong_memory.py",
+      "command": "python3 scripts/mysql_lifelong_memory.py --seed 2 --rows 120000 --rounds 12 --budget 3 --threshold-ms 1.0 --test-per-template 4 --max-replay-checks 6",
+      "seed": 2
+    },
+    {
+      "path": "results/mysql_fullset_seed10_rows120k/seed2/memory_logs.json",
+      "type": "generated",
+      "description": "Generated by mysql_lifelong_memory.py",
+      "command": "python3 scripts/mysql_lifelong_memory.py --seed 2 --rows 120000 --rounds 12 --budget 3 --threshold-ms 1.0 --test-per-template 4 --max-replay-checks 6",
+      "seed": 2
+    },
+    {
+      "path": "results/mysql_fullset_seed10_rows120k/seed2/test_suite.json",
+      "type": "generated",
+      "description": "Generated by mysql_lifelong_memory.py",
+      "command": "python3 scripts/mysql_lifelong_memory.py --seed 2 --rows 120000 --rounds 12 --budget 3 --threshold-ms 1.0 --test-per-template 4 --max-replay-checks 6",
+      "seed": 2
+    },
+    {
+      "path": "data/tpch_style_seed4_scale1.db",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 4 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 4
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed4/metrics_by_round.csv",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 4 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 4
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed4/summary.csv",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 4 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 4
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed4/memory_logs.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 4 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 4
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed4/online_trace.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 4 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 4
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed4/validation_suite.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 4 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 4
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed4/test_suite.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 4 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 4
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed4/split_audit.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 4 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 4
+    },
+    {
+      "path": "data/tpch_style_seed5_scale1.db",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 5 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 5
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed5/metrics_by_round.csv",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 5 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 5
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed5/summary.csv",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 5 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 5
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed5/memory_logs.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 5 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 5
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed5/online_trace.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 5 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 5
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed5/validation_suite.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 5 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 5
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed5/test_suite.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 5 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 5
+    },
+    {
+      "path": "results/qlearning_catchup_round60_replay_seed5/seed5/split_audit.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 5 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 5
+    },
+    {
+      "path": "results/mysql_fullset_seed10_rows120k/seed3/metrics_by_round.csv",
+      "type": "generated",
+      "description": "Generated by mysql_lifelong_memory.py",
+      "command": "python3 scripts/mysql_lifelong_memory.py --seed 3 --rows 120000 --rounds 12 --budget 3 --threshold-ms 1.0 --test-per-template 4 --max-replay-checks 6",
+      "seed": 3
+    },
+    {
+      "path": "results/mysql_fullset_seed10_rows120k/seed3/summary.csv",
+      "type": "generated",
+      "description": "Generated by mysql_lifelong_memory.py",
+      "command": "python3 scripts/mysql_lifelong_memory.py --seed 3 --rows 120000 --rounds 12 --budget 3 --threshold-ms 1.0 --test-per-template 4 --max-replay-checks 6",
+      "seed": 3
+    },
+    {
+      "path": "results/mysql_fullset_seed10_rows120k/seed3/memory_logs.json",
+      "type": "generated",
+      "description": "Generated by mysql_lifelong_memory.py",
+      "command": "python3 scripts/mysql_lifelong_memory.py --seed 3 --rows 120000 --rounds 12 --budget 3 --threshold-ms 1.0 --test-per-template 4 --max-replay-checks 6",
+      "seed": 3
+    },
+    {
+      "path": "results/mysql_fullset_seed10_rows120k/seed3/test_suite.json",
+      "type": "generated",
+      "description": "Generated by mysql_lifelong_memory.py",
+      "command": "python3 scripts/mysql_lifelong_memory.py --seed 3 --rows 120000 --rounds 12 --budget 3 --threshold-ms 1.0 --test-per-template 4 --max-replay-checks 6",
+      "seed": 3
+    },
+    {
+      "path": "results/mysql_fullset_seed10_rows120k/seed4/metrics_by_round.csv",
+      "type": "generated",
+      "description": "Generated by mysql_lifelong_memory.py",
+      "command": "python3 scripts/mysql_lifelong_memory.py --seed 4 --rows 120000 --rounds 12 --budget 3 --threshold-ms 1.0 --test-per-template 4 --max-replay-checks 6",
+      "seed": 4
+    },
+    {
+      "path": "results/mysql_fullset_seed10_rows120k/seed4/summary.csv",
+      "type": "generated",
+      "description": "Generated by mysql_lifelong_memory.py",
+      "command": "python3 scripts/mysql_lifelong_memory.py --seed 4 --rows 120000 --rounds 12 --budget 3 --threshold-ms 1.0 --test-per-template 4 --max-replay-checks 6",
+      "seed": 4
+    },
+    {
+      "path": "results/mysql_fullset_seed10_rows120k/seed4/memory_logs.json",
+      "type": "generated",
+      "description": "Generated by mysql_lifelong_memory.py",
+      "command": "python3 scripts/mysql_lifelong_memory.py --seed 4 --rows 120000 --rounds 12 --budget 3 --threshold-ms 1.0 --test-per-template 4 --max-replay-checks 6",
+      "seed": 4
+    },
+    {
+      "path": "results/mysql_fullset_seed10_rows120k/seed4/test_suite.json",
+      "type": "generated",
+      "description": "Generated by mysql_lifelong_memory.py",
+      "command": "python3 scripts/mysql_lifelong_memory.py --seed 4 --rows 120000 --rounds 12 --budget 3 --threshold-ms 1.0 --test-per-template 4 --max-replay-checks 6",
+      "seed": 4
+    },
+    {
+      "path": "results/mysql_fullset_seed10_rows120k/seed5/metrics_by_round.csv",
+      "type": "generated",
+      "description": "Generated by mysql_lifelong_memory.py",
+      "command": "python3 scripts/mysql_lifelong_memory.py --seed 5 --rows 120000 --rounds 12 --budget 3 --threshold-ms 1.0 --test-per-template 4 --max-replay-checks 6",
+      "seed": 5
+    },
+    {
+      "path": "results/mysql_fullset_seed10_rows120k/seed5/summary.csv",
+      "type": "generated",
+      "description": "Generated by mysql_lifelong_memory.py",
+      "command": "python3 scripts/mysql_lifelong_memory.py --seed 5 --rows 120000 --rounds 12 --budget 3 --threshold-ms 1.0 --test-per-template 4 --max-replay-checks 6",
+      "seed": 5
+    },
+    {
+      "path": "results/mysql_fullset_seed10_rows120k/seed5/memory_logs.json",
+      "type": "generated",
+      "description": "Generated by mysql_lifelong_memory.py",
+      "command": "python3 scripts/mysql_lifelong_memory.py --seed 5 --rows 120000 --rounds 12 --budget 3 --threshold-ms 1.0 --test-per-template 4 --max-replay-checks 6",
+      "seed": 5
+    },
+    {
+      "path": "results/mysql_fullset_seed10_rows120k/seed5/test_suite.json",
+      "type": "generated",
+      "description": "Generated by mysql_lifelong_memory.py",
+      "command": "python3 scripts/mysql_lifelong_memory.py --seed 5 --rows 120000 --rounds 12 --budget 3 --threshold-ms 1.0 --test-per-template 4 --max-replay-checks 6",
+      "seed": 5
+    },
+    {
+      "path": "results/round60_all_baselines_seed3/seed1/metrics_by_round.csv",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 1 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 1
+    },
+    {
+      "path": "results/round60_all_baselines_seed3/seed1/summary.csv",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 1 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 1
+    },
+    {
+      "path": "results/round60_all_baselines_seed3/seed1/memory_logs.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 1 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 1
+    },
+    {
+      "path": "results/round60_all_baselines_seed3/seed1/online_trace.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 1 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 1
+    },
+    {
+      "path": "results/round60_all_baselines_seed3/seed1/validation_suite.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 1 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 1
+    },
+    {
+      "path": "results/round60_all_baselines_seed3/seed1/test_suite.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 1 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 1
+    },
+    {
+      "path": "results/round60_all_baselines_seed3/seed1/split_audit.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 1 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 1
+    },
+    {
+      "path": "results/round60_all_baselines_seed3/seed2/metrics_by_round.csv",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 2 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 2
+    },
+    {
+      "path": "results/round60_all_baselines_seed3/seed2/summary.csv",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 2 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 2
+    },
+    {
+      "path": "results/round60_all_baselines_seed3/seed2/memory_logs.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 2 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 2
+    },
+    {
+      "path": "results/round60_all_baselines_seed3/seed2/online_trace.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 2 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 2
+    },
+    {
+      "path": "results/round60_all_baselines_seed3/seed2/validation_suite.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 2 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 2
+    },
+    {
+      "path": "results/round60_all_baselines_seed3/seed2/test_suite.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 2 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 2
+    },
+    {
+      "path": "results/round60_all_baselines_seed3/seed2/split_audit.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 2 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 2
+    },
+    {
+      "path": "results/round60_all_baselines_seed3/seed3/metrics_by_round.csv",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 3 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 3
+    },
+    {
+      "path": "results/round60_all_baselines_seed3/seed3/summary.csv",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 3 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 3
+    },
+    {
+      "path": "results/round60_all_baselines_seed3/seed3/memory_logs.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 3 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 3
+    },
+    {
+      "path": "results/round60_all_baselines_seed3/seed3/online_trace.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 3 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 3
+    },
+    {
+      "path": "results/round60_all_baselines_seed3/seed3/validation_suite.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 3 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 3
+    },
+    {
+      "path": "results/round60_all_baselines_seed3/seed3/test_suite.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 3 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 3
+    },
+    {
+      "path": "results/round60_all_baselines_seed3/seed3/split_audit.json",
+      "type": "generated",
+      "description": "Generated by tpch_lifelong_memory.py",
+      "command": "python3 scripts/tpch_lifelong_memory.py --seed 3 --scale 1 --rounds 60 --budget 3 --threshold-ms 6.0 --validation-per-template 4 --test-per-template 4 --max-replay-checks 6",
+      "seed": 3
+    }
+  ]
+}

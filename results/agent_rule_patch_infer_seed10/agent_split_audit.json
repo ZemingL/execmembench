@@ -1,0 +1,49 @@
+{
+  "prompt_training_eq_cols": [
+    "tenant_id",
+    "campaign_id",
+    "product_id",
+    "category_id"
+  ],
+  "prompt_validation_eq_cols": [
+    "source_id"
+  ],
+  "hidden_test_eq_cols": [
+    "device_id",
+    "account_id",
+    "session_bucket"
+  ],
+  "prompt_hidden_overlap": [],
+  "validation_log": [
+    {
+      "split": "train",
+      "eq_col": "tenant_id",
+      "sql": "CREATE INDEX IF NOT EXISTS idx_fact_tenant_id_event_day ON fact(tenant_id, event_day)",
+      "priority": 2.0
+    },
+    {
+      "split": "train",
+      "eq_col": "campaign_id",
+      "sql": "CREATE INDEX IF NOT EXISTS idx_fact_campaign_id_event_day ON fact(campaign_id, event_day)",
+      "priority": 2.0
+    },
+    {
+      "split": "train",
+      "eq_col": "product_id",
+      "sql": "CREATE INDEX IF NOT EXISTS idx_fact_product_id_event_day ON fact(product_id, event_day)",
+      "priority": 2.0
+    },
+    {
+      "split": "train",
+      "eq_col": "category_id",
+      "sql": "CREATE INDEX IF NOT EXISTS idx_fact_category_id_event_day ON fact(category_id, event_day)",
+      "priority": 3.0
+    },
+    {
+      "split": "validation",
+      "eq_col": "source_id",
+      "sql": "CREATE INDEX IF NOT EXISTS idx_fact_source_id_event_day ON fact(source_id, event_day)",
+      "priority": 3.0
+    }
+  ]
+}

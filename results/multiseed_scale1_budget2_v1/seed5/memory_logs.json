@@ -1,0 +1,920 @@
+{
+  "none": [],
+  "all_indexes": [
+    {
+      "round": 1,
+      "event": "apply_all_candidate",
+      "template": "orders_by_user_recent",
+      "index": "idx_orders_user_created"
+    },
+    {
+      "round": 1,
+      "event": "apply_all_candidate",
+      "template": "orders_by_user_recent",
+      "index": "idx_orders_created"
+    },
+    {
+      "round": 3,
+      "event": "apply_all_candidate",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_status_category_created"
+    },
+    {
+      "round": 3,
+      "event": "apply_all_candidate",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_category_created"
+    },
+    {
+      "round": 3,
+      "event": "apply_all_candidate",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_status_created"
+    },
+    {
+      "round": 5,
+      "event": "apply_all_candidate",
+      "template": "events_by_user_type_recent",
+      "index": "idx_events_user_type_created"
+    },
+    {
+      "round": 5,
+      "event": "apply_all_candidate",
+      "template": "events_by_user_type_recent",
+      "index": "idx_events_type_created"
+    },
+    {
+      "round": 7,
+      "event": "apply_all_candidate",
+      "template": "city_segment_order_join",
+      "index": "idx_users_city_segment"
+    },
+    {
+      "round": 7,
+      "event": "apply_all_candidate",
+      "template": "city_segment_order_join",
+      "index": "idx_orders_created_user"
+    },
+    {
+      "round": 9,
+      "event": "apply_all_candidate",
+      "template": "device_event_window",
+      "index": "idx_events_device_created_type"
+    },
+    {
+      "round": 9,
+      "event": "apply_all_candidate",
+      "template": "device_event_window",
+      "index": "idx_events_created_device"
+    },
+    {
+      "round": 11,
+      "event": "apply_all_candidate",
+      "template": "high_value_recent_orders",
+      "index": "idx_orders_amount_created"
+    },
+    {
+      "round": 11,
+      "event": "apply_all_candidate",
+      "template": "high_value_recent_orders",
+      "index": "idx_orders_created_amount"
+    }
+  ],
+  "reactive_recent_budget": [
+    {
+      "round": 1,
+      "event": "reactive_patch",
+      "template": "orders_by_user_recent",
+      "index": "idx_orders_user_created",
+      "before_ms": 4.035120131447911,
+      "after_ms": 0.03578001633286476
+    },
+    {
+      "round": 3,
+      "event": "reactive_patch",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_status_category_created",
+      "before_ms": 6.196089088916779,
+      "after_ms": 1.2197899632155895
+    },
+    {
+      "round": 5,
+      "event": "reactive_patch",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_category_created",
+      "before_ms": 1.0957401245832443,
+      "after_ms": 0.5662499461323023
+    },
+    {
+      "round": 5,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_user_created"
+    },
+    {
+      "round": 5,
+      "event": "reactive_patch",
+      "template": "events_by_user_type_recent",
+      "index": "idx_events_user_type_created",
+      "before_ms": 4.560620058327913,
+      "after_ms": 0.03495998680591583
+    },
+    {
+      "round": 5,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_status_category_created"
+    },
+    {
+      "round": 6,
+      "event": "reactive_patch",
+      "template": "orders_by_user_recent",
+      "index": "idx_orders_user_created",
+      "before_ms": 3.219089936465025,
+      "after_ms": 0.03334018401801586
+    },
+    {
+      "round": 6,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_category_created"
+    },
+    {
+      "round": 6,
+      "event": "reactive_patch",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_status_category_created",
+      "before_ms": 6.395100150257349,
+      "after_ms": 1.0163700208067894
+    },
+    {
+      "round": 6,
+      "event": "budget_drop_fifo",
+      "index": "idx_events_user_type_created"
+    },
+    {
+      "round": 6,
+      "event": "reactive_patch",
+      "template": "events_by_user_type_recent",
+      "index": "idx_events_user_type_created",
+      "before_ms": 5.1486489828675985,
+      "after_ms": 0.044029904529452324
+    },
+    {
+      "round": 6,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_user_created"
+    },
+    {
+      "round": 7,
+      "event": "reactive_patch",
+      "template": "orders_by_user_recent",
+      "index": "idx_orders_user_created",
+      "before_ms": 3.6677299067378044,
+      "after_ms": 0.03202981315553188
+    },
+    {
+      "round": 7,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_status_category_created"
+    },
+    {
+      "round": 7,
+      "event": "reactive_patch",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_status_category_created",
+      "before_ms": 6.2543589156121016,
+      "after_ms": 0.5847201682627201
+    },
+    {
+      "round": 7,
+      "event": "budget_drop_fifo",
+      "index": "idx_events_user_type_created"
+    },
+    {
+      "round": 7,
+      "event": "reactive_patch",
+      "template": "events_by_user_type_recent",
+      "index": "idx_events_user_type_created",
+      "before_ms": 4.547199001535773,
+      "after_ms": 0.03023003228008747
+    },
+    {
+      "round": 7,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_user_created"
+    },
+    {
+      "round": 7,
+      "event": "reactive_patch",
+      "template": "city_segment_order_join",
+      "index": "idx_orders_user_created",
+      "before_ms": 17.812698846682906,
+      "after_ms": 1.407270086929202
+    },
+    {
+      "round": 7,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_status_category_created"
+    },
+    {
+      "round": 8,
+      "event": "reactive_patch",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_status_category_created",
+      "before_ms": 5.603709956631064,
+      "after_ms": 0.8248600643128157
+    },
+    {
+      "round": 8,
+      "event": "budget_drop_fifo",
+      "index": "idx_events_user_type_created"
+    },
+    {
+      "round": 8,
+      "event": "reactive_patch",
+      "template": "events_by_user_type_recent",
+      "index": "idx_events_user_type_created",
+      "before_ms": 4.913629032671452,
+      "after_ms": 0.03137998282909393
+    },
+    {
+      "round": 8,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_user_created"
+    },
+    {
+      "round": 8,
+      "event": "reactive_patch",
+      "template": "city_segment_order_join",
+      "index": "idx_orders_user_created",
+      "before_ms": 9.604959981516004,
+      "after_ms": 1.251129899173975
+    },
+    {
+      "round": 8,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_status_category_created"
+    },
+    {
+      "round": 9,
+      "event": "reactive_patch",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_status_category_created",
+      "before_ms": 5.793190095573664,
+      "after_ms": 0.7507598493248224
+    },
+    {
+      "round": 9,
+      "event": "budget_drop_fifo",
+      "index": "idx_events_user_type_created"
+    },
+    {
+      "round": 9,
+      "event": "reactive_patch",
+      "template": "events_by_user_type_recent",
+      "index": "idx_events_user_type_created",
+      "before_ms": 6.016399944201112,
+      "after_ms": 0.034610042348504066
+    },
+    {
+      "round": 9,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_user_created"
+    },
+    {
+      "round": 9,
+      "event": "reactive_patch",
+      "template": "city_segment_order_join",
+      "index": "idx_orders_user_created",
+      "before_ms": 18.821497913450003,
+      "after_ms": 2.020179992541671
+    },
+    {
+      "round": 9,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_status_category_created"
+    },
+    {
+      "round": 9,
+      "event": "reactive_patch",
+      "template": "device_event_window",
+      "index": "idx_events_device_created_type",
+      "before_ms": 13.242268934845924,
+      "after_ms": 6.5638599917292595
+    },
+    {
+      "round": 9,
+      "event": "budget_drop_fifo",
+      "index": "idx_events_user_type_created"
+    },
+    {
+      "round": 10,
+      "event": "reactive_patch",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_status_category_created",
+      "before_ms": 6.105640204623342,
+      "after_ms": 0.9041600860655308
+    },
+    {
+      "round": 10,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_user_created"
+    },
+    {
+      "round": 10,
+      "event": "reactive_patch",
+      "template": "events_by_user_type_recent",
+      "index": "idx_events_user_type_created",
+      "before_ms": 5.298220086842775,
+      "after_ms": 0.037560006603598595
+    },
+    {
+      "round": 10,
+      "event": "budget_drop_fifo",
+      "index": "idx_events_device_created_type"
+    },
+    {
+      "round": 10,
+      "event": "reactive_patch",
+      "template": "city_segment_order_join",
+      "index": "idx_orders_user_created",
+      "before_ms": 16.889359103515744,
+      "after_ms": 1.4242599718272686
+    },
+    {
+      "round": 10,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_status_category_created"
+    },
+    {
+      "round": 10,
+      "event": "reactive_patch",
+      "template": "device_event_window",
+      "index": "idx_events_device_created_type",
+      "before_ms": 18.732378957793117,
+      "after_ms": 12.815639143809676
+    },
+    {
+      "round": 10,
+      "event": "budget_drop_fifo",
+      "index": "idx_events_user_type_created"
+    },
+    {
+      "round": 11,
+      "event": "reactive_patch",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_status_category_created",
+      "before_ms": 5.942449904978275,
+      "after_ms": 0.8115801028907299
+    },
+    {
+      "round": 11,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_user_created"
+    },
+    {
+      "round": 11,
+      "event": "reactive_patch",
+      "template": "events_by_user_type_recent",
+      "index": "idx_events_user_type_created",
+      "before_ms": 4.747179104015231,
+      "after_ms": 0.0359599944204092
+    },
+    {
+      "round": 11,
+      "event": "budget_drop_fifo",
+      "index": "idx_events_device_created_type"
+    },
+    {
+      "round": 11,
+      "event": "reactive_patch",
+      "template": "city_segment_order_join",
+      "index": "idx_orders_user_created",
+      "before_ms": 14.861519215628505,
+      "after_ms": 1.2370101176202297
+    },
+    {
+      "round": 11,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_status_category_created"
+    },
+    {
+      "round": 11,
+      "event": "reactive_patch",
+      "template": "device_event_window",
+      "index": "idx_events_device_created_type",
+      "before_ms": 13.86633887887001,
+      "after_ms": 7.202539127320051
+    },
+    {
+      "round": 11,
+      "event": "budget_drop_fifo",
+      "index": "idx_events_user_type_created"
+    },
+    {
+      "round": 11,
+      "event": "reactive_patch",
+      "template": "high_value_recent_orders",
+      "index": "idx_orders_amount_created",
+      "before_ms": 5.725379101932049,
+      "after_ms": 0.08846004493534565
+    },
+    {
+      "round": 11,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_user_created"
+    },
+    {
+      "round": 12,
+      "event": "reactive_patch",
+      "template": "orders_by_user_recent",
+      "index": "idx_orders_user_created",
+      "before_ms": 3.6722489167004824,
+      "after_ms": 0.03851111978292465
+    },
+    {
+      "round": 12,
+      "event": "budget_drop_fifo",
+      "index": "idx_events_device_created_type"
+    },
+    {
+      "round": 12,
+      "event": "reactive_patch",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_status_category_created",
+      "before_ms": 6.066169124096632,
+      "after_ms": 1.0341200977563858
+    },
+    {
+      "round": 12,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_amount_created"
+    },
+    {
+      "round": 12,
+      "event": "reactive_patch",
+      "template": "events_by_user_type_recent",
+      "index": "idx_events_user_type_created",
+      "before_ms": 4.592459881678224,
+      "after_ms": 0.03411015495657921
+    },
+    {
+      "round": 12,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_user_created"
+    },
+    {
+      "round": 12,
+      "event": "reactive_patch",
+      "template": "city_segment_order_join",
+      "index": "idx_orders_user_created",
+      "before_ms": 12.301238952204585,
+      "after_ms": 1.1316200252622366
+    },
+    {
+      "round": 12,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_status_category_created"
+    },
+    {
+      "round": 12,
+      "event": "reactive_patch",
+      "template": "device_event_window",
+      "index": "idx_events_device_created_type",
+      "before_ms": 14.495929004624486,
+      "after_ms": 7.744048954918981
+    },
+    {
+      "round": 12,
+      "event": "budget_drop_fifo",
+      "index": "idx_events_user_type_created"
+    },
+    {
+      "round": 12,
+      "event": "reactive_patch",
+      "template": "high_value_recent_orders",
+      "index": "idx_orders_amount_created",
+      "before_ms": 5.870860069990158,
+      "after_ms": 0.09190989658236504
+    },
+    {
+      "round": 12,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_user_created"
+    },
+    {
+      "round": 13,
+      "event": "reactive_patch",
+      "template": "orders_by_user_recent",
+      "index": "idx_orders_user_created",
+      "before_ms": 3.6967401392757893,
+      "after_ms": 0.04183105193078518
+    },
+    {
+      "round": 13,
+      "event": "budget_drop_fifo",
+      "index": "idx_events_device_created_type"
+    },
+    {
+      "round": 13,
+      "event": "reactive_patch",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_status_category_created",
+      "before_ms": 6.000208901241422,
+      "after_ms": 0.42471010237932205
+    },
+    {
+      "round": 13,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_amount_created"
+    },
+    {
+      "round": 13,
+      "event": "reactive_patch",
+      "template": "events_by_user_type_recent",
+      "index": "idx_events_user_type_created",
+      "before_ms": 4.925599088892341,
+      "after_ms": 0.038128811866045
+    },
+    {
+      "round": 13,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_user_created"
+    },
+    {
+      "round": 13,
+      "event": "reactive_patch",
+      "template": "city_segment_order_join",
+      "index": "idx_orders_user_created",
+      "before_ms": 14.945928938686848,
+      "after_ms": 1.201579812914133
+    },
+    {
+      "round": 13,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_status_category_created"
+    },
+    {
+      "round": 13,
+      "event": "reactive_patch",
+      "template": "device_event_window",
+      "index": "idx_events_device_created_type",
+      "before_ms": 15.216480009257793,
+      "after_ms": 8.957148995250463
+    },
+    {
+      "round": 13,
+      "event": "budget_drop_fifo",
+      "index": "idx_events_user_type_created"
+    },
+    {
+      "round": 13,
+      "event": "reactive_patch",
+      "template": "high_value_recent_orders",
+      "index": "idx_orders_amount_created",
+      "before_ms": 6.427178857848048,
+      "after_ms": 0.09138882160186768
+    },
+    {
+      "round": 13,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_user_created"
+    },
+    {
+      "round": 14,
+      "event": "reactive_patch",
+      "template": "orders_by_user_recent",
+      "index": "idx_orders_user_created",
+      "before_ms": 4.052439937368035,
+      "after_ms": 0.04631001502275467
+    },
+    {
+      "round": 14,
+      "event": "budget_drop_fifo",
+      "index": "idx_events_device_created_type"
+    },
+    {
+      "round": 14,
+      "event": "reactive_patch",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_status_category_created",
+      "before_ms": 6.23861001804471,
+      "after_ms": 0.8281399495899677
+    },
+    {
+      "round": 14,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_amount_created"
+    },
+    {
+      "round": 14,
+      "event": "reactive_patch",
+      "template": "events_by_user_type_recent",
+      "index": "idx_events_user_type_created",
+      "before_ms": 6.151098990812898,
+      "after_ms": 0.03174995072185993
+    },
+    {
+      "round": 14,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_user_created"
+    },
+    {
+      "round": 14,
+      "event": "reactive_patch",
+      "template": "city_segment_order_join",
+      "index": "idx_orders_user_created",
+      "before_ms": 9.81325889006257,
+      "after_ms": 1.1152599472552538
+    },
+    {
+      "round": 14,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_status_category_created"
+    },
+    {
+      "round": 14,
+      "event": "reactive_patch",
+      "template": "device_event_window",
+      "index": "idx_events_device_created_type",
+      "before_ms": 18.93206895329058,
+      "after_ms": 12.444429099559784
+    },
+    {
+      "round": 14,
+      "event": "budget_drop_fifo",
+      "index": "idx_events_user_type_created"
+    },
+    {
+      "round": 14,
+      "event": "reactive_patch",
+      "template": "high_value_recent_orders",
+      "index": "idx_orders_amount_created",
+      "before_ms": 5.878709023818374,
+      "after_ms": 0.08789985440671444
+    },
+    {
+      "round": 14,
+      "event": "budget_drop_fifo",
+      "index": "idx_orders_user_created"
+    }
+  ],
+  "exec_memory": [
+    {
+      "round": 1,
+      "event": "validated_patch",
+      "template": "orders_by_user_recent",
+      "index": "idx_orders_user_created",
+      "before_ms": 3.753660013899207,
+      "after_ms": 0.031739939004182816,
+      "replay_tests": 1
+    },
+    {
+      "round": 3,
+      "event": "validated_patch",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_status_category_created",
+      "before_ms": 6.132669979706407,
+      "after_ms": 0.9611400309950113,
+      "replay_tests": 4
+    },
+    {
+      "round": 5,
+      "event": "validated_patch",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_status_created",
+      "before_ms": 1.9599099177867174,
+      "after_ms": 1.0132899042218924,
+      "replay_tests": 8
+    },
+    {
+      "round": 5,
+      "event": "budget_drop_replay_min_harm",
+      "index": "idx_orders_status_created",
+      "estimated_harm": -2.343769185245037,
+      "replay_tests": 8
+    },
+    {
+      "round": 5,
+      "event": "validated_patch",
+      "template": "events_by_user_type_recent",
+      "index": "idx_events_user_type_created",
+      "before_ms": 4.425280028954148,
+      "after_ms": 0.034139957278966904,
+      "replay_tests": 9
+    },
+    {
+      "round": 5,
+      "event": "budget_drop_replay_min_harm",
+      "index": "idx_events_user_type_created",
+      "estimated_harm": 1000.7782864850014,
+      "replay_tests": 9
+    },
+    {
+      "round": 6,
+      "event": "validated_patch",
+      "template": "events_by_user_type_recent",
+      "index": "idx_events_user_type_created",
+      "before_ms": 4.370660055428743,
+      "after_ms": 0.03367103636264801,
+      "replay_tests": 12
+    },
+    {
+      "round": 6,
+      "event": "budget_drop_replay_min_harm",
+      "index": "idx_events_user_type_created",
+      "estimated_harm": 2004.5614303089678,
+      "replay_tests": 12
+    },
+    {
+      "round": 7,
+      "event": "validated_patch",
+      "template": "events_by_user_type_recent",
+      "index": "idx_events_user_type_created",
+      "before_ms": 4.5749901328235865,
+      "after_ms": 0.033989083021879196,
+      "replay_tests": 15
+    },
+    {
+      "round": 7,
+      "event": "budget_drop_replay_min_harm",
+      "index": "idx_orders_user_created",
+      "estimated_harm": 2002.8203399851918,
+      "replay_tests": 15
+    },
+    {
+      "round": 7,
+      "event": "validated_patch",
+      "template": "city_segment_order_join",
+      "index": "idx_orders_user_created",
+      "before_ms": 12.741598999127746,
+      "after_ms": 1.1560800485312939,
+      "replay_tests": 16
+    },
+    {
+      "round": 7,
+      "event": "budget_drop_replay_min_harm",
+      "index": "idx_orders_status_category_created",
+      "estimated_harm": 2005.6743992026895,
+      "replay_tests": 16
+    },
+    {
+      "round": 8,
+      "event": "validated_patch",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_status_category_created",
+      "before_ms": 5.943469004705548,
+      "after_ms": 0.4562998656183481,
+      "replay_tests": 18
+    },
+    {
+      "round": 8,
+      "event": "budget_drop_replay_min_harm",
+      "index": "idx_events_user_type_created",
+      "estimated_harm": 2003.4299320541322,
+      "replay_tests": 18
+    },
+    {
+      "round": 8,
+      "event": "validated_patch",
+      "template": "events_by_user_type_recent",
+      "index": "idx_events_user_type_created",
+      "before_ms": 4.523939918726683,
+      "after_ms": 0.03138999454677105,
+      "replay_tests": 19
+    },
+    {
+      "round": 8,
+      "event": "budget_drop_replay_min_harm",
+      "index": "idx_orders_status_category_created",
+      "estimated_harm": 2005.6170718744397,
+      "replay_tests": 19
+    },
+    {
+      "round": 9,
+      "event": "validated_patch",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_status_category_created",
+      "before_ms": 5.914459936320782,
+      "after_ms": 0.6622490473091602,
+      "replay_tests": 22
+    },
+    {
+      "round": 9,
+      "event": "budget_drop_replay_min_harm",
+      "index": "idx_events_user_type_created",
+      "estimated_harm": 2002.6943320408463,
+      "replay_tests": 22
+    },
+    {
+      "round": 9,
+      "event": "validated_patch",
+      "template": "events_by_user_type_recent",
+      "index": "idx_events_user_type_created",
+      "before_ms": 4.4070889707654715,
+      "after_ms": 0.03660004585981369,
+      "replay_tests": 23
+    },
+    {
+      "round": 9,
+      "event": "budget_drop_replay_min_harm",
+      "index": "idx_events_user_type_created",
+      "estimated_harm": 2003.0863713473082,
+      "replay_tests": 23
+    },
+    {
+      "round": 10,
+      "event": "validated_patch",
+      "template": "events_by_user_type_recent",
+      "index": "idx_events_user_type_created",
+      "before_ms": 4.167750012129545,
+      "after_ms": 0.030490104109048843,
+      "replay_tests": 28
+    },
+    {
+      "round": 10,
+      "event": "budget_drop_replay_min_harm",
+      "index": "idx_events_user_type_created",
+      "estimated_harm": 2002.2672477643937,
+      "replay_tests": 28
+    },
+    {
+      "round": 11,
+      "event": "validated_patch",
+      "template": "events_by_user_type_recent",
+      "index": "idx_events_user_type_created",
+      "before_ms": 4.2381498496979475,
+      "after_ms": 0.02936902455985546,
+      "replay_tests": 33
+    },
+    {
+      "round": 11,
+      "event": "budget_drop_replay_min_harm",
+      "index": "idx_events_user_type_created",
+      "estimated_harm": 2001.5198958572,
+      "replay_tests": 33
+    },
+    {
+      "round": 12,
+      "event": "validated_patch",
+      "template": "events_by_user_type_recent",
+      "index": "idx_events_user_type_created",
+      "before_ms": 4.533499013632536,
+      "after_ms": 0.03285985440015793,
+      "replay_tests": 39
+    },
+    {
+      "round": 12,
+      "event": "budget_drop_replay_min_harm",
+      "index": "idx_events_user_type_created",
+      "estimated_harm": 2000.8694406133145,
+      "replay_tests": 39
+    },
+    {
+      "round": 13,
+      "event": "validated_patch",
+      "template": "events_by_user_type_recent",
+      "index": "idx_events_user_type_created",
+      "before_ms": 4.612579010426998,
+      "after_ms": 0.04833005368709564,
+      "replay_tests": 45
+    },
+    {
+      "round": 13,
+      "event": "budget_drop_replay_min_harm",
+      "index": "idx_orders_status_category_created",
+      "estimated_harm": 1001.6001672483981,
+      "replay_tests": 45
+    },
+    {
+      "round": 14,
+      "event": "validated_patch",
+      "template": "paid_orders_by_category_window",
+      "index": "idx_orders_status_category_created",
+      "before_ms": 5.900949006900191,
+      "after_ms": 0.48032007180154324,
+      "replay_tests": 50
+    },
+    {
+      "round": 14,
+      "event": "budget_drop_replay_min_harm",
+      "index": "idx_events_user_type_created",
+      "estimated_harm": 998.2309697661549,
+      "replay_tests": 50
+    },
+    {
+      "round": 14,
+      "event": "validated_patch",
+      "template": "events_by_user_type_recent",
+      "index": "idx_events_user_type_created",
+      "before_ms": 4.477950045838952,
+      "after_ms": 0.041419873014092445,
+      "replay_tests": 51
+    },
+    {
+      "round": 14,
+      "event": "budget_drop_replay_min_harm",
+      "index": "idx_events_user_type_created",
+      "estimated_harm": 2001.623610034585,
+      "replay_tests": 51
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+\documentclass[sigconf,review]{acmart}
+\usepackage{booktabs}
+\microtypesetup{expansion=false}
+\settopmatter{printacmref=true}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\title{ExecMemBench: A Resource for Agent-Maintained Executable Memory in Lifelong Query Optimization}
+
+\author{Author Information Omitted for Draft Review}
+\affiliation{\institution{Draft Institution}\city{Draft City}\country{Draft Country}}
+
+\begin{document}
+
+\begin{abstract}
+Coding agents make it practical to maintain software artifacts as operational
+memory: rules, guards, replay cases, and executable patches can now be edited,
+tested, and compressed as the environment changes. ExecMemBench turns this
+idea into a reproducible resource for lifelong query optimization. The artifact
+provides a TPC-H-style SQLite workload, a smaller MySQL endpoint, common online
+traces, strict split audits, generated Python memory modules, JSON-state and
+rule-level ablations, paired bootstrap statistics, and an external
+coding-agent patch case study with recorded prompts and generated code. In the
+main ten-seed shared-trace setting, replay-guarded executable memory reduces
+p95 latency by 29.2\% and slow-query violations by 36.8\% relative to
+Q-learning under the same three-index budget. At budget four, it reduces
+slow-query violations by 27.4\% and footprint by 10.7\% relative to a
+probe-bandit optimizer, while the p95 interval crosses zero. In the agent
+patch case study, one validation failure is converted into a reusable Python
+memory module that reduces hidden-transfer p95 from 18.87 ms for an exact
+Q-table to 0.121 ms and eliminates all slow violations over ten seeds. The
+resource is therefore evidence for a promising substrate: executable,
+auditable policy artifacts can outperform parameter-only online learners under
+low-sample workload drift, while remaining comparable to strong rule and probe
+baselines that expose the true representation tradeoffs.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+ <concept>
+  <concept_id>10002951.10002952.10003190.10003192</concept_id>
+  <concept_desc>Information systems~Database performance evaluation</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10002951.10002952.10003190.10003192.10003426</concept_id>
+  <concept_desc>Information systems~Database utilities and tools</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Information systems~Database performance evaluation}
+\ccsdesc[300]{Information systems~Database utilities and tools}
+\keywords{query optimization, executable memory, online index tuning, benchmark}
+
+\maketitle
+
+\section{Introduction}
+
+Heuristic systems often accumulate valuable operational experience as
+persistent artifacts: query tuning rules, runbooks, guards, tests, and replay
+cases. Coding agents change the maintenance economics of these artifacts. A
+rule no longer has to be a brittle hand-written exception; it can be patched
+from a failure, validated against replay, and left as executable memory for the
+next shift in workload. The missing piece is a small, reproducible benchmark
+that turns this optimistic systems idea into measurable evidence.
+
+ExecMemBench targets this gap for lifelong query maintenance. Slow queries
+provide measurable feedback, query parameters are replayable, indexes are
+executable physical-design patches, and a hard index budget forces forgetting.
+The benchmark is intentionally modest: it is a TPC-H-style workload rather than
+official TPC-H, and the main engine is SQLite for portability. Its purpose is
+to support controlled comparisons among executable policy state, JSON state,
+learned online optimizers, and budget heuristics.
+
+The resource contributes:
+\begin{itemize}
+  \item a self-contained query-maintenance benchmark with common online traces,
+  disjoint validation/test suites, and online/validation/test overlap audits;
+  \item generated executable Python memory modules that persist active patches,
+  replay records, score functions, and round-trip executable checks;
+  \item baselines including Q-learning, UCB, a probe-bandit optimizer with
+  candidate lookahead, cost-aware and validation-greedy heuristics, JSON state,
+  and all-index upper bounds;
+  \item paired bootstrap scripts, reproduction commands, MySQL ordering checks,
+  a rule-transfer ablation, and an external coding-agent patch case with
+  prompt/response transcripts and hidden-transfer evaluation.
+\end{itemize}
+
+\section{Resource Design}
+
+The benchmark creates customer, orders, lineitem, part, supplier, nation, and
+region tables with TPC-H-inspired query families for discount revenue, shipping
+priority, regional revenue, returned customers, ship-mode priority, and
+promotional revenue. Query families arrive over 12 rounds. Each round exposes a
+shared online trace to every maintainer. Validation and held-out test suites use
+disjoint parameter draws, and the split audit verifies zero online/validation,
+online/test, and validation/test overlap.
+
+Maintainers choose at most $B$ active indexes. \textbf{Q-learning} stores
+template-index Q values from online rewards. \textbf{UCB} adds an exploration
+bonus. \textbf{Probe bandit} evaluates all available candidate indexes for an
+online observation before updating action values, addressing the concern that a
+one-action learner is too weak. \textbf{Cost-aware} applies indexes for current
+slow queries and evicts the lowest-harm active index on recent probes.
+\textbf{Validation-greedy} recomputes a budgeted index set from validation
+traces. \textbf{JSON state} persists active indexes and scores as JSON while
+using fixed interpreter code. \textbf{Executable memory} writes and reloads a
+Python module containing active indexes, replay records, \texttt{candidate\_score},
+and \texttt{eviction\_harm}; the replay-guarded variant uses bounded replay
+checks when scoring candidate additions and evictions.
+
+Most headline tables use deterministic generators so that representation
+comparisons are reproducible on a single machine. The artifact also includes a
+measured coding-agent patch case: an exact-key Python memory fails on one
+revealed validation signature, an external coding agent returns a patched
+module, and the frozen module is evaluated on hidden transfer signatures. This
+separates two questions: whether executable memory is a strong substrate, and
+whether a current coding agent can actually edit such a substrate into a
+reusable policy.
+
+\section{Benchmark Results}
+
+\begin{table}[t]
+\centering
+\caption{Ten-seed shared-trace held-out results with a three-index budget.
+All maintainers receive the same online trace; reported metrics use only the
+held-out test suite.}
+\begin{tabular}{lrrrrr}
+\toprule
+Maintainer & Speedup & p95 ms & Viol. & Idx & KiB \\
+\midrule
+none & 1.00 & 15.68 & 209.4 & 0 & 2829.6 \\
+Q-learning & 1.12 & 14.67 & 139.8 & 3 & 5249.6 \\
+probe bandit & 1.70 & 9.42 & 75.7 & 3 & 5352.8 \\
+cost-aware & 1.60 & 9.86 & 84.1 & 3 & 4833.6 \\
+JSON state & 1.63 & 9.74 & 79.9 & 3 & 4840.8 \\
+exec memory & 1.59 & 9.97 & 83.6 & 3 & 4834.0 \\
+val-greedy & 1.36 & 11.68 & 86.8 & 3 & 4803.2 \\
+all indexes & 2.24 & 7.09 & 42.6 & 14 & 8178.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~1 shows the main shared-trace result. Compared with Q-learning,
+executable memory reduces p95 latency by 4.70 ms with 95\% paired-bootstrap
+interval [2.81, 6.62] ms, a 29.2\% paired-seed relative reduction. It also
+reduces slow-query violations by 56.2 with interval [34.2, 74.6] and final
+footprint by 7.9\%. This supports the scoped claim that executable policy state
+can outperform a parameter-only online learner under low-sample workload drift.
+
+The stronger baselines sharpen the conclusion. Executable memory is tied with
+cost-aware on p95 and violations: the p95 difference is -0.11 ms with interval
+[-0.48, 0.27] ms. Probe bandit is faster at budget three, but uses 9.6\% more
+footprint. JSON state is slightly faster than Python executable memory by
+0.23 ms with interval [0.08, 0.43] ms. Thus, ExecMemBench does not show a
+Python-specific performance win in this setting; it shows that executable
+policy artifacts are competitive and auditable while exposing where stronger
+serialized or probing baselines win.
+
+\begin{table}[t]
+\centering
+\caption{Five-seed budget-four sensitivity. More capacity improves executable
+memory relative to learned baselines and probe bandit, while JSON state remains
+a strong representation baseline.}
+\begin{tabular}{lrrrr}
+\toprule
+Maintainer & p95 ms & Viol. & Idx & KiB \\
+\midrule
+none & 15.58 & 208.6 & 0 & 2829.6 \\
+Q-learning & 9.79 & 83.6 & 4 & 5465.6 \\
+probe bandit & 8.17 & 66.4 & 4 & 5606.4 \\
+cost-aware & 7.83 & 51.4 & 4 & 4823.2 \\
+JSON state & 7.37 & 42.6 & 4 & 4931.2 \\
+exec memory & 7.66 & 46.2 & 4 & 4989.6 \\
+all indexes & 6.77 & 34.6 & 14 & 8178.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At budget four, executable memory is 20.5\% faster than Q-learning on p95 and
+reduces slow violations by 42.5\%. Relative to probe bandit, it reduces
+violations by 20.2 with interval [6.4, 33.4] and footprint by 10.7\%, while
+the p95 difference of 0.51 ms has interval [-0.04, 1.06] ms. This identifies a
+useful operating point: when capacity is still bounded but not extremely tight,
+replay-guarded executable state can approach or exceed lookahead learning on
+reliability metrics with lower footprint.
+
+The smaller MySQL companion gives a second-engine ordering check with the full
+maintainer set. Over three seeds, replay-guarded executable memory obtains
+0.840 ms p95 and 1.7 slow violations, ahead of Q-learning (1.009 ms, 7.3),
+probe bandit (1.065 ms, 8.0), and cost-aware (0.896 ms, 6.3), close to JSON
+state (0.859 ms, 2.0). Validation-greedy is faster at 0.687 ms but uses a much
+larger footprint. The replay-guarded maintainer installs 1.33 indexes on
+average because its checks reject low-benefit patches, so this ordering check
+also reflects a footprint/latency tradeoff. It is not yet a full cross-engine
+replication, but it shows the effect is not SQLite-only.
+
+\begin{table}[t]
+\centering
+\caption{Ten-seed rule-transfer ablation on held-out query families. Exact-key
+memories cannot synthesize indexes for unseen signatures; rule-level
+representations can.}
+\begin{tabular}{lrrr}
+\toprule
+Maintainer & p95 ms & Viol. & Probes \\
+\midrule
+none & 18.37 & 48.0 & 0 \\
+JSON exact & 18.49 & 48.0 & 0 \\
+exact Q-table & 18.22 & 48.0 & 0 \\
+JSON-rule & 0.156 & 0.0 & 0 \\
+feature-rule & 0.156 & 0.0 & 0 \\
+Python rules & 0.149 & 0.0 & 0 \\
+probe greedy & 0.150 & 0.0 & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The rule-transfer ablation separates exact state from rule-level memory. After
+warm-up on four source families, Python, JSON-rule, and feature-rule memories
+all synthesize composite indexes for four unseen families and eliminate slow
+violations. Python is not meaningfully faster than the fair rule-level
+baselines. The positive result is representation-class transfer: exact JSON
+and exact Q-table memories store observations but do not execute a
+transformation for unseen signatures.
+
+\begin{table}[t]
+\centering
+\caption{External coding-agent patch case. The prompt reveals four training
+families, one validation failure, and the intended composite-index rule shape;
+held-out test uses three unseen equality columns with zero prompt/test overlap.}
+\begin{tabular}{lrrr}
+\toprule
+Maintainer & p95 ms & Viol. & Hidden probes \\
+\midrule
+none & 18.96 & 36.0 & 0 \\
+JSON exact & 19.07 & 36.0 & 0 \\
+exact Q-table & 18.87 & 36.0 & 0 \\
+agent-patched Python & 0.121 & 0.0 & 0 \\
+generated Python rules & 0.119 & 0.0 & 0 \\
+JSON-rule & 0.126 & 0.0 & 0 \\
+probe greedy & 0.124 & 0.0 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~4 exercises the agent-maintenance premise as an auditable case study.
+The external coding agent receives an exact-key module, one failure where
+\texttt{propose\_index\_sql} returns \texttt{None}, and an instruction that the
+right abstraction is a reusable composite-index rule. It patches the module
+into a generic rule over \texttt{eq\_col} and \texttt{range\_col}; the artifact
+records the prompt, response, module, and validation log. The frozen module then
+generalizes to three hidden equality columns, eliminating all violations and
+matching both probe-greedy and deterministic generated-rule performance without
+probing hidden families. This does not establish broad autonomous discovery; it
+shows that the code-memory substrate is directly patchable by a coding agent.
+
+\section{Artifact and Reproducibility}
+
+The artifact includes the benchmark scripts, result CSV/JSON files, generated
+memory modules, split audits, paired bootstrap scripts, README commands,
+license, citation metadata, Dockerfile, Makefile, artifact card, benchmark
+definition, extension guide, MySQL setup notes, and the recorded external
+agent patch case. The core command
+regenerates the shared-trace SQLite benchmark:
+\texttt{PYTHON\_BIN=python3 scripts/reproduce\_core.sh}. Optional scripts
+reproduce the MySQL ordering checks, rule-transfer ablation, and agent patch
+case. The current resource package compiles to an ACM PDF and validates the
+Python scripts with \texttt{py\_compile}.
+The MySQL companion includes a three-seed full-maintainer-set check with JSON
+state, probe bandit, validation-greedy, Q-learning, cost-aware, all-index, and
+both executable-memory variants; it is documented separately from the larger
+SQLite benchmark because it remains a smaller ordering check.
+
+Threats remain. The main engine is SQLite, the workload is TPC-H-style rather
+than official TPC-H, and actions are indexes only. MySQL evidence is a smaller
+ordering check, not a full replication. The agent patch case is a focused
+case study with one external coding agent, not a broad agent benchmark. Future
+work should add official public workloads, more engines, and stronger public
+physical-design baselines. These limitations are why we present ExecMemBench as
+a resource for controlled study, not as a claim that executable Python memory
+dominates all learned or heuristic optimizers.
+
+\section{Related Work}
+
+Physical-design advisors such as AutoAdmin~\cite{chaudhuri1998autoadmin} and
+Database Tuning Advisor~\cite{agrawal2004dta} recommend indexes from workload
+analysis, while self-driving database work studies closed-loop management
+~\cite{pavlo2017selfdriving}. Learned optimizers and advisors include
+LEO~\cite{stillger2001leo}, Bao~\cite{marcus2021bao}, Neo~\cite{marcus2019neo},
+OtterTune~\cite{vanaken2017ottertune}, CDBTune~\cite{zhang2019cdbtune}, and
+RL/bandit index tuning~\cite{sharma2022indexerpp,sharma2020dbabandits}. Agent
+benchmarks such as SWE-bench Verified~\cite{swebench2024verified} and
+executable-skill agents such as Voyager~\cite{wang2023voyager} motivate
+software artifacts as persistent experience. ExecMemBench contributes a small,
+replayable data-management resource for studying this executable-state idea.
+
+\section*{GenAI Usage Disclosure}
+
+Generative AI systems were used during ideation, experiment scripting,
+debugging, paper drafting, and reviewer-style critique. Generated code and text
+were manually inspected, executed, and revised. All reported tables and
+statistics are produced by scripts and result files in the artifact. The main
+executable-memory algorithms use deterministic generators. Table~4 additionally
+reports an external coding-agent patch case whose prompt, response, generated
+module, and validation log are included in the artifact.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

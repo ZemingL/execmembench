@@ -1,0 +1,74 @@
+{
+  "exact_indexes": {
+    "fact:tenant_id:event_day:single_table_eq_range_aggregate": {
+      "winner": "eq_range",
+      "index_sql": "CREATE INDEX IF NOT EXISTS idx_json_tenant_id_event_day ON fact(tenant_id, event_day)"
+    },
+    "fact:campaign_id:event_day:single_table_eq_range_aggregate": {
+      "winner": "eq_range",
+      "index_sql": "CREATE INDEX IF NOT EXISTS idx_json_campaign_id_event_day ON fact(campaign_id, event_day)"
+    },
+    "fact:product_id:event_day:single_table_eq_range_aggregate": {
+      "winner": "eq_range",
+      "index_sql": "CREATE INDEX IF NOT EXISTS idx_json_product_id_event_day ON fact(product_id, event_day)"
+    },
+    "fact:category_id:event_day:single_table_eq_range_aggregate": {
+      "winner": "eq_range",
+      "index_sql": "CREATE INDEX IF NOT EXISTS idx_json_category_id_event_day ON fact(category_id, event_day)"
+    }
+  },
+  "observations": [
+    {
+      "signature": {
+        "table": "fact",
+        "shape": "single_table_eq_range_aggregate",
+        "eq_col": "tenant_id",
+        "range_col": "event_day",
+        "estimated_cardinality": 1200
+      },
+      "winner": "eq_range",
+      "baseline_ms": 73.36776494048536,
+      "winner_ms": 0.0844104215502739,
+      "speedup_ms": 73.28335451893508
+    },
+    {
+      "signature": {
+        "table": "fact",
+        "shape": "single_table_eq_range_aggregate",
+        "eq_col": "campaign_id",
+        "range_col": "event_day",
+        "estimated_cardinality": 2200
+      },
+      "winner": "eq_range",
+      "baseline_ms": 58.5848861373961,
+      "winner_ms": 0.11008884757757187,
+      "speedup_ms": 58.474797289818525
+    },
+    {
+      "signature": {
+        "table": "fact",
+        "shape": "single_table_eq_range_aggregate",
+        "eq_col": "product_id",
+        "range_col": "event_day",
+        "estimated_cardinality": 5000
+      },
+      "winner": "eq_range",
+      "baseline_ms": 60.95431628637016,
+      "winner_ms": 0.08740974590182304,
+      "speedup_ms": 60.866906540468335
+    },
+    {
+      "signature": {
+        "table": "fact",
+        "shape": "single_table_eq_range_aggregate",
+        "eq_col": "category_id",
+        "range_col": "event_day",
+        "estimated_cardinality": 600
+      },
+      "winner": "eq_range",
+      "baseline_ms": 63.095245976001024,
+      "winner_ms": 0.133860157802701,
+      "speedup_ms": 62.96138581819832
+    }
+  ]
+}
